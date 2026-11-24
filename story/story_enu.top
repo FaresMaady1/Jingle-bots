@@ -1,0 +1,73 @@
+topic: ~story()
+language: enu
+
+# ===== UC-05 Story: "The Christmas Puppy" =====
+# ^sCall(ALMemory.raiseEvent("storyScene", ...)) changes the tablet picture (story.js listens to "storyScene").
+# Tablet taps raise onStory... events; every tap rule confirms with pepperAck (see pepper.js send()).
+
+concept:(storyReady) [yes yeah yep sure ready "i'm ready" "i am ready" "let's go" "of course" okay ok]
+concept:(storyWait) [wait "not yet" "not ready" "one moment" "a moment" "hold on" no]
+concept:(storyHelp) [help "help the puppy" "help him" "help it" "save the puppy" "save him" "take him home"]
+concept:(storyLeave) [leave "walk away" "go away" "leave him" "leave it"]
+concept:(storyYes) [yes yeah yep sure absolutely "of course"]
+concept:(storyNo) [no nope "not really"]
+
+# ----- start: ask if the listener is ready -----
+u:(e:onStart) ^sCall(ALMemory.raiseEvent("storyScene", "start")) \rspd=90\ \vct=110\ Welcome to my Christmas story! \pau=300\ It is about a boy named Leo, \pau=150\ and a very cute puppy. \pau=400\ ^gotoReactivate(ASK_READY)
+
+proposal: %ASK_READY ^sCall(ALMemory.raiseEvent("storyScene", "ready")) \rspd=90\ \vct=110\ Are you comfy and ready to listen?
+    u1:(~storyReady) ^goto(READY_YES)
+    u1:(~storyWait) ^goto(READY_WAIT)
+    u1:(e:Dialog/NotUnderstood) \rspd=90\ \vct=110\ Say ready, \pau=100\ or tap the button! ^stayInScope
+
+u:(e:onStoryReady) %READY_YES ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Wonderful! \pau=300\ Let the story begin! \pau=500\ ^gotoReactivate(VILLAGE)
+u:(e:onStoryWait) %READY_WAIT ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ No problem! \pau=200\ Take your time. \pau=400\ ^gotoReactivate(ASK_READY_AGAIN)
+
+proposal: %ASK_READY_AGAIN ^sCall(ALMemory.raiseEvent("storyScene", "ready")) \rspd=90\ \vct=110\ Just tell me when you are ready!
+    u1:(~storyReady) ^goto(READY_YES)
+    u1:(~storyWait) \rspd=90\ \vct=110\ Okay, \pau=150\ I am waiting! ^stayInScope
+    u1:(e:Dialog/NotUnderstood) \rspd=90\ \vct=110\ Say ready, \pau=100\ or tap the button! ^stayInScope
+
+# ----- the story -----
+proposal: %VILLAGE ^sCall(ALMemory.raiseEvent("storyScene", "village")) \rspd=90\ \vct=110\ It was Christmas Eve in a little village. \pau=400\ Snow was falling gently. \pau=400\ A boy named Leo watched the snow from his window, \pau=200\ hoping something wonderful would happen that night. \pau=600\ ^gotoReactivate(WALK)
+
+proposal: %WALK ^sCall(ALMemory.raiseEvent("storyScene", "walk")) \rspd=90\ \vct=110\ Leo put on his warm red scarf and stepped outside. \pau=400\ The Christmas lights sparkled all around him. \pau=400\ Then, \pau=200\ he heard a soft sound... \pau=400\ whimper... \pau=300\ whimper... \pau=600\ ^gotoReactivate(DOG)
+
+proposal: %DOG ^sCall(ALMemory.raiseEvent("storyScene", "dog")) \rspd=90\ \vct=110\ Under a wooden bench, \pau=200\ Leo found a little golden puppy, \pau=200\ cold and all alone. \pau=600\ ^gotoReactivate(ASK_HELP)
+
+# ----- follow-up question in the middle -----
+proposal: %ASK_HELP ^sCall(ALMemory.raiseEvent("storyScene", "dogAsk")) \rspd=90\ \vct=110\ What do you think Leo should do? \pau=300\ Help the puppy, \pau=150\ or walk away?
+    u1:(~storyHelp) ^goto(HELP)
+    u1:(~storyLeave) ^goto(LEAVE)
+    u1:(e:Dialog/NotUnderstood) \rspd=90\ \vct=110\ Should Leo help the puppy, \pau=100\ or walk away? \pau=150\ You can tap your answer! ^stayInScope
+
+u:(e:onStoryHelp) %HELP ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Yes! \pau=200\ That is exactly what Leo did! \pau=500\ ^gotoReactivate(RESCUE)
+u:(e:onStoryLeave) %LEAVE ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Hmm, \pau=200\ Leo thought about it... \pau=300\ but his kind heart said: \pau=200\ help him! \pau=500\ ^gotoReactivate(RESCUE)
+
+proposal: %RESCUE ^sCall(ALMemory.raiseEvent("storyScene", "rescue")) \rspd=90\ \vct=110\ Leo wrapped the puppy in his warm scarf \pau=200\ and carried him home. \pau=400\ He gave him food, \pau=150\ a soft blanket, \pau=150\ and lots of love. \pau=600\ ^gotoReactivate(ASK_NAME)
+
+# ----- the listener names the puppy -----
+proposal: %ASK_NAME ^sCall(ALMemory.raiseEvent("storyScene", "name")) \rspd=90\ \vct=110\ The puppy wagged his little tail. \pau=300\ Every puppy needs a special name! \pau=300\ What should we call him? \pau=200\ Buddy, \pau=100\ Snowy, \pau=100\ Cocoa, \pau=100\ or Merry?
+    u1:(buddy) ^goto(NAME_BUDDY)
+    u1:(snowy) ^goto(NAME_SNOWY)
+    u1:(cocoa) ^goto(NAME_COCOA)
+    u1:(merry) ^goto(NAME_MERRY)
+    u1:(e:Dialog/NotUnderstood) \rspd=90\ \vct=110\ Which name do you like? \pau=150\ You can tap it! ^stayInScope
+
+u:(e:onStoryNameBuddy) %NAME_BUDDY ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Buddy! \pau=200\ What a lovely name! \pau=500\ $puppyName=Buddy ^gotoReactivate(ASK_KIND)
+u:(e:onStoryNameSnowy) %NAME_SNOWY ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Snowy! \pau=200\ What a beautiful name! \pau=500\ $puppyName=Snowy ^gotoReactivate(ASK_KIND)
+u:(e:onStoryNameCocoa) %NAME_COCOA ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Cocoa! \pau=200\ What a sweet name! \pau=500\ $puppyName=Cocoa ^gotoReactivate(ASK_KIND)
+u:(e:onStoryNameMerry) %NAME_MERRY ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Merry! \pau=200\ What a happy name! \pau=500\ $puppyName=Merry ^gotoReactivate(ASK_KIND)
+
+proposal: %ASK_KIND ^sCall(ALMemory.raiseEvent("storyScene", "question")) \rspd=90\ \vct=110\ Do you think it is important to be kind to animals, \pau=150\ like the puppy?
+    u1:(~storyYes) ^goto(KIND_YES)
+    u1:(~storyNo) ^goto(KIND_NO)
+    u1:(e:Dialog/NotUnderstood) \rspd=90\ \vct=110\ Please say yes or no, \pau=100\ or tap your answer! ^stayInScope
+
+u:(e:onStoryKindYes) %KIND_YES ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ Me too! \pau=200\ A small act of kindness can change a life. \pau=500\ ^gotoReactivate(HOME)
+u:(e:onStoryKindNo) %KIND_NO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=90\ \vct=110\ That is okay, \pau=200\ everyone can think differently. \pau=300\ But Leo's kindness changed a little life! \pau=500\ ^gotoReactivate(HOME)
+
+# ----- ending, then back to the activities screen -----
+proposal: %HOME ^sCall(ALMemory.raiseEvent("storyScene", "home")) \rspd=90\ \vct=110\ From that Christmas on, \pau=200\ $puppyName was never alone again. \pau=400\ He had a warm home, \pau=150\ a loving family, \pau=150\ and a name chosen by you! \pau=600\ ^gotoReactivate(END)
+
+proposal: %END ^sCall(ALMemory.raiseEvent("storyScene", "end")) \rspd=90\ \vct=110\ ^start(animations/Stand/Gestures/Hey_1) And that is the end of my Christmas story! \pau=300\ Thank you for helping Leo and $puppyName. \pau=300\ Merry Christmas! \pau=1000\ $backToMenu=1 $onStopped=1

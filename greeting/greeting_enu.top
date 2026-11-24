@@ -25,4 +25,4 @@ u:([what "what's"] your name) \rspd=95\ \vct=112\ I'm Pepper! \pau=200\ Santa's 
 u:(e:chooseQuiz) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.insertData("quizStage", "welcome")) \rspd=95\ \vct=112\ The Christmas quiz! \pau=300\ Great choice! $startQuiz=1 $onStopped=1
 u:(e:chooseMemo) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Memory cards! \pau=300\ Let's find the 4 Christmas pairs. \pau=300\ Tap two cards to flip them! $startMemo=1 $onStopped=1
 u:(e:chooseDance) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startDance=1 $onStopped=1
-u:(e:chooseStory) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startStory=1 $onStopped=1
+u:(e:chooseStory) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ A Christmas story! \pau=300\ Let's get cozy! $startStory=1 $onStopped=1

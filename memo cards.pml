@@ -9,6 +9,7 @@
         <Dialog name="greeting" src="greeting/greeting.dlg" />
         <Dialog name="close_interaction" src="close_interaction/close_interaction.dlg" />
         <Dialog name="PlayChristmasQuiz" src="PlayChristmasQuiz/PlayChristmasQuiz.dlg" />
+        <Dialog name="story" src="story/story.dlg" />
     </Dialogs>
     <Resources>
         <File name="all" src="html/css/all.css" />
@@ -68,12 +69,25 @@
         <File name="quiz" src="html/css/quiz.css" />
         <File name="quiz" src="html/js/quiz.js" />
         <File name="quiz" src="html/pages/quiz.html" />
+        <File name="story" src="html/css/story.css" />
+        <File name="story" src="html/js/story.js" />
+        <File name="story" src="html/pages/story.html" />
+        <File name="start" src="html/pics/story/start.jpg" />
+        <File name="village" src="html/pics/story/village.jpg" />
+        <File name="walk" src="html/pics/story/walk.jpg" />
+        <File name="dog" src="html/pics/story/dog.jpg" />
+        <File name="rescue" src="html/pics/story/rescue.jpg" />
+        <File name="name" src="html/pics/story/name.jpg" />
+        <File name="question" src="html/pics/story/question.jpg" />
+        <File name="home" src="html/pics/story/home.jpg" />
+        <File name="end" src="html/pics/story/end.jpg" />
     </Resources>
     <Topics>
         <Topic name="memoCards_enu" src="memoCards/memoCards_enu.top" topicName="memoCards" language="en_US" />
         <Topic name="greeting_enu" src="greeting/greeting_enu.top" topicName="greeting" language="en_US" />
         <Topic name="close_interaction_enu" src="close_interaction/close_interaction_enu.top" topicName="close_interaction" language="en_US" />
         <Topic name="PlayChristmasQuiz_enu" src="PlayChristmasQuiz/PlayChristmasQuiz_enu.top" topicName="PlayChristmasQuiz" language="en_US" />
+        <Topic name="story_enu" src="story/story_enu.top" topicName="story" language="en_US" />
     </Topics>
     <IgnoredPaths />
     <Translations auto-fill="en_US">
