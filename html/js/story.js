@@ -76,7 +76,14 @@ function showScene(name) {
     }, 250);
 }
 
-onPepperEvent("storyScene", function (value) { showScene(String(value)); });
+// safety net: if the story is still on "The End" after 15 s, ask Pepper to go back to the menu
+var endTimer = null;
+function watchEnd(name) {
+    clearTimeout(endTimer);
+    if (name === "end") endTimer = setTimeout(function () { send("onStoryEnd"); }, 15000);
+}
+
+onPepperEvent("storyScene", function (value) { showScene(String(value)); watchEnd(String(value)); });
 showScene("start");
 
 // ---- light snow over the pictures ----

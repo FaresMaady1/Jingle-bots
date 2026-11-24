@@ -70,4 +70,7 @@ u:(e:onStoryKindNo) %KIND_NO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=9
 # ----- ending, then back to the activities screen -----
 proposal: %HOME ^sCall(ALMemory.raiseEvent("storyScene", "home")) \rspd=90\ \vct=110\ From that Christmas on, \pau=200\ $puppyName was never alone again. \pau=400\ He had a warm home, \pau=150\ a loving family, \pau=150\ and a name chosen by you! \pau=600\ ^gotoReactivate(END)
 
-proposal: %END ^sCall(ALMemory.raiseEvent("storyScene", "end")) \rspd=90\ \vct=110\ ^start(animations/Stand/Gestures/Hey_1) And that is the end of my Christmas story! \pau=300\ Thank you for helping Leo and $puppyName. \pau=300\ Merry Christmas! \pau=1000\ $backToMenu=1 $onStopped=1
+proposal: %END ^sCall(ALMemory.raiseEvent("storyScene", "end")) \rspd=90\ \vct=110\ ^start(animations/Stand/Gestures/Hey_1) And that is the end of my Christmas story! \pau=300\ Thank you for helping Leo and $puppyName. \pau=300\ Merry Christmas! ^wait(animations/Stand/Gestures/Hey_1) \pau=800\ $backToMenu=1 $onStopped=1
+
+# safety net: the tablet ends the story if it is still on "The End" after 15 s
+u:(e:onStoryEnd) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $backToMenu=1 $onStopped=1
