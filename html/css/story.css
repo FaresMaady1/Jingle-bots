@@ -1,0 +1,64 @@
+/* ===== story.css - UC-05 Story (story.html) =====
+   Full-screen storybook pictures (1280x800) with answer buttons on top. */
+html, body { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #071326; }
+body { font-family: Arial, Helvetica, sans-serif; color: #fff; }
+
+#screen { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+/* ===== picture ===== */
+#sceneImage {
+    position: absolute; left: 0; top: 0; width: 100%; height: 100%; border: 0;
+    -webkit-transition: opacity 250ms ease; transition: opacity 250ms ease;
+    -webkit-animation: gentleZoom 12s ease-in-out infinite alternate; animation: gentleZoom 12s ease-in-out infinite alternate;
+}
+#sceneImage.fade { opacity: 0.1; }
+@-webkit-keyframes gentleZoom { from { -webkit-transform: scale(1); } to { -webkit-transform: scale(1.04); } }
+@keyframes gentleZoom         { from { transform: scale(1); }         to { transform: scale(1.04); } }
+
+/* ===== answer buttons ===== */
+#choices { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
+.choice {
+    position: absolute; min-height: 86px; margin: 0; padding: 0 12px;
+    color: #fff; font-family: Arial, Helvetica, sans-serif; font-size: 34px; font-weight: bold; line-height: 1.1;
+    text-shadow: 0 2px 3px rgba(0,0,0,.55);
+    border: 4px solid #e8c58e; border-radius: 54px; outline: none; cursor: pointer; pointer-events: auto;
+    -webkit-box-shadow: inset 0 3px 5px rgba(255,255,255,.28), 0 6px 10px rgba(0,0,0,.45);
+    box-shadow: inset 0 3px 5px rgba(255,255,255,.28), 0 6px 10px rgba(0,0,0,.45);
+    -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent;
+    -webkit-animation: popIn .35s ease-out; animation: popIn .35s ease-out;
+}
+.choice:active { -webkit-transform: scale(.97); transform: scale(.97); }
+.choice:disabled { opacity: .7; }
+.choice.chosen { opacity: 1; border-color: #fff8e8; -webkit-box-shadow: 0 0 0 6px rgba(255,215,102,.6); box-shadow: 0 0 0 6px rgba(255,215,102,.6); }
+.blue  { background: #0787c7; background-image: linear-gradient(180deg, #43c6ee 0%, #0787c7 58%, #075f9c 100%); }
+.green { background: #29a63a; background-image: linear-gradient(180deg, #83df53 0%, #29a63a 58%, #08752a 100%); }
+.brown { background: #a95616; background-image: linear-gradient(180deg, #d18a43 0%, #a95616 58%, #773609 100%); }
+.red   { background: #d51e2b; background-image: linear-gradient(180deg, #ff6657 0%, #d51e2b 58%, #9d101d 100%); }
+@-webkit-keyframes popIn { from { opacity: 0; -webkit-transform: scale(.8); } to { opacity: 1; -webkit-transform: scale(1); } }
+@keyframes popIn         { from { opacity: 0; transform: scale(.8); }         to { opacity: 1; transform: scale(1); } }
+
+/* ===== bottom bar: hint ===== */
+#bar {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 54px; z-index: 6;
+    background: rgba(3,12,26,.38); text-align: center;
+}
+#status {
+    position: absolute; right: 22px; bottom: 16px;
+    color: #fff0ce; font-size: 20px; font-weight: bold; text-shadow: 0 1px 4px #000;
+}
+
+/* ===== snow ===== */
+#snow { position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; z-index: 5; }
+.flake {
+    position: absolute; top: -35px; color: #fff; opacity: .8; text-shadow: 0 0 7px #fff;
+    -webkit-animation: fall 10s linear infinite; animation: fall 10s linear infinite;
+}
+@-webkit-keyframes fall { 0% { -webkit-transform: translate(0,-35px); opacity: 0; } 12% { opacity: .9; } 100% { -webkit-transform: translate(32px,900px); opacity: 0; } }
+@keyframes fall         { 0% { transform: translate(0,-35px); opacity: 0; }         12% { opacity: .9; } 100% { transform: translate(32px,900px); opacity: 0; } }
+
+/* ===== smaller tablet viewports (Pepper's WebView is often ~853x533) ===== */
+@media screen and (max-height: 600px) {
+    .choice { min-height: 58px; font-size: 23px; border-width: 3px; }
+    #bar { height: 40px; }
+    #status { font-size: 15px; bottom: 11px; }
+}
