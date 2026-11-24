@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pepper</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../css/pepper.css?v=6">
+    <script src="/libs/qi/2/qi.js"></script>
+    <script src="../js/pepper.js?v=8"></script>
+</head>
+<body>
+    <!-- corner decorations (same as the closing pages) -->
+    <div class="spark spark-left">&#x2726;</div>
+    <div class="spark spark-right">&#x2726;</div>
+    <div class="snow snow-one">&#x2744;</div>
+    <div class="snow snow-two">&#x2726;</div>
+    <div class="snow snow-three">&#x2744;</div>
+
+    <div id="lights"></div>
+
+    <div id="welcome" class="screen">
+        <div class="float">&#x1F384;</div>
+        <div class="gold">Merry Christmas!</div>
+        <div class="bubble" onclick="sayHi()">Say <b>"Hi Pepper"</b> to start &#x1F44B;</div>
+    </div>
+
+    <div id="ask" class="screen">
+        <div class="float" style="font-size:110px;line-height:130px;">&#x1F381;</div>
+        <h1>Do you want to have fun together?</h1>
+        <div class="btn yes" onclick="answer('yesAnswer', 'activities')"><span>&#x2714;</span>Yes</div>
+        <div class="btn no"  onclick="answer('noAnswer', 'bye')"><span>&#x2716;</span>No</div>
+    </div>
+
+    <div id="activities" class="screen">
+        <h1 id="actTitle">Choose an activity</h1>
+        <div class="grid">
+            <div class="btn act" onclick="choose('chooseQuiz', 'quiz.html', this)"><span>&#x2753;</span>Quiz</div>
+            <div class="btn act" onclick="choose('chooseMemo', 'memorycards.html', this)"><span>&#x1F0CF;</span>Memory Cards</div>
+            <div class="btn act" onclick="choose('chooseDance', '', this)"><span>&#x1F3B5;</span>Dance &amp; Sing</div>
+            <div class="btn act" onclick="choose('chooseStory', '', this)"><span>&#x1F4D6;</span>Story</div>
+        </div>
+        <div id="doneBtn" onclick="answer('chooseFinish', 'done')">&#x1F44B; I'm done</div>
+    </div>
+
+    <div id="bye" class="screen">
+        <div class="float">&#x1F385;</div>
+        <div class="gold">That's okay!</div>
+    </div>
+
+    <div id="done" class="screen">
+        <div class="float">&#x1F385;</div>
+        <div class="gold">Thank you for playing!</div>
+    </div>
+
+    <script src="../js/start.js?v=6"></script>
+</body>
+</html>

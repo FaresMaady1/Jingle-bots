@@ -1,0 +1,28 @@
+topic: ~greeting()
+language: enu
+
+concept:(greetHello) [hi hello hey "hi pepper" "hello pepper" "hey pepper" "good morning" "good afternoon" "good evening" "merry christmas"]
+concept:(greetYes) [yes yeah sure okay "of course" "why not" "let's go"]
+concept:(greetDone) ["i'm done" "i am done" finish "no more" "that's all" "that is all" "no more games"]
+concept:(greetNo) [no nope "not now" "no thanks" "maybe later"]
+
+u:([~greetHello e:sayHi]) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "ask")) ^start(animations/Stand/Gestures/Hey_1) ^rand["Hi there!" "Hello!" "Ho ho ho, hello!"] \pau=300\ I'm Pepper. \pau=200\ Merry Christmas! \pau=400\ Do you want to have some fun with me?
+    u1:(~greetYes) ^goto(yesFun)
+    u1:(~greetNo) ^goto(noFun)
+
+u:(e:yesAnswer) %yesFun ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "activities")) Yay! \pau=300\ Pick a game on my tablet!
+u:(e:noAnswer) %noFun ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "bye")) That's okay! \pau=250\ No problem! \pau=900\ $closeInteraction=1 $onStopped=1
+
+# back from a game: the activities screen is already shown (Show Web View (3))
+u:(e:onStart) \rspd=95\ \vct=112\ ^first["$backToMenu==1 That was fun! \pau=300\ Pick another game, \pau=150\ or tap I'm done!"] $backToMenu=0
+
+# "I'm done" button or voice: go to the closing
+u:([e:chooseFinish ~greetDone]) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "done")) Okay! \pau=200\ Thank you for playing with me! \pau=500\ $closeInteraction=1 $onStopped=1
+
+u:(how are you) \rspd=95\ \vct=112\ I'm full of Christmas spirit! \pau=200\ And you?
+u:([what "what's"] your name) \rspd=95\ \vct=112\ I'm Pepper! \pau=200\ Santa's little helper!
+
+u:(e:chooseQuiz) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.insertData("quizStage", "welcome")) \rspd=95\ \vct=112\ The Christmas quiz! \pau=300\ Great choice! $startQuiz=1 $onStopped=1
+u:(e:chooseMemo) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Memory cards! \pau=300\ Let's find the 4 Christmas pairs. \pau=300\ Tap two cards to flip them! $startMemo=1 $onStopped=1
+u:(e:chooseDance) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startDance=1 $onStopped=1
+u:(e:chooseStory) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startStory=1 $onStopped=1

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Memory Cards</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../css/pepper.css?v=6">
+    <script src="/libs/qi/2/qi.js"></script>
+    <script src="../js/pepper.js?v=8"></script>
+</head>
+<body>
+    <!-- corner decorations (same as the closing pages) -->
+    <div class="spark spark-left">&#x2726;</div>
+    <div class="spark spark-right">&#x2726;</div>
+    <div class="snow snow-one">&#x2744;</div>
+    <div class="snow snow-two">&#x2726;</div>
+    <div class="snow snow-three">&#x2744;</div>
+
+    <div id="endBtn" onclick="endEarly()">&#x1F3C1; End game</div>
+
+    <h1 id="title" class="small-title">Memory Cards</h1>
+    <div id="info">Attempts: 0 &nbsp; Pairs: 0 / 4</div>
+    <div id="board"></div>
+
+    <!-- celebration when all pairs are found -->
+    <div id="party">
+        <div class="party-icons"><span>&#x1F389;</span><span>&#x1F384;</span><span>&#x1F385;</span><span>&#x1F381;</span><span>&#x1F389;</span></div>
+        <div class="party-title">Hooray!</div>
+        <div class="party-text" id="partyText"></div>
+    </div>
+
+    <script src="../js/memorycards.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+
+topic: ~PlayChristmasQuiz()
+language: enu
+
+# ========================================
+# START
+# ========================================
+
+u:(e:onStart)
+
+    $quizScore=0
+    $quizStage=welcome
+
+    \rspd=95\ \vct=112\ I have five fun questions for you. \pau=300\ Say your answer, \pau=150\ or tap it on my tablet!
+
+    $quizStage=q1
+    ^gotoReactivate(QUESTION_1)
+
+
+# ========================================
+# QUESTION 1
+# ========================================
+
+proposal: %QUESTION_1
+
+    \rspd=95\ \vct=112\ What colour is Santa's suit? Is it red, blue, or green?
+
+    u1:(red)
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback1correct
+        \rspd=95\ \vct=112\ Wonderful! You got it! Red is Santa's Christmas colour!
+        $quizStage=q2
+        ^gotoReactivate(QUESTION_2)
+
+    u1:([blue green])
+
+        $quizStage=feedback1wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is red. Thank you for trying!
+        $quizStage=q2
+        ^gotoReactivate(QUESTION_2)
+
+    u1:(e:onQuizQ1A) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback1correct
+        \rspd=95\ \vct=112\ Wonderful! You got it! Red is Santa's Christmas colour!
+        $quizStage=q2
+        ^gotoReactivate(QUESTION_2)
+
+    u1:([e:onQuizQ1B e:onQuizQ1C]) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+
+        $quizStage=feedback1wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is red. Thank you for trying!
+        $quizStage=q2
+        ^gotoReactivate(QUESTION_2)
+
+    u1:(e:Dialog/NotUnderstood)
+        \rspd=95\ \vct=112\ Sorry, I didn't catch that. No problem! You can say one of the answers, or tap one on my tablet. ^stayInScope
+
+    u1:(e:Dialog/NotUnderstood2)
+        \rspd=95\ \vct=112\ That's okay. Let's use the tablet. Please tap one of the three answers. ^stayInScope
+
+    u1:(e:Dialog/NotSpeaking10)
+        \rspd=95\ \vct=112\ Take your time. I'm still listening. You can say an answer or tap one of the choices on my tablet. ^stayInScope
+
+
+# ========================================
+# QUESTION 2
+# ========================================
+
+proposal: %QUESTION_2
+
+    \rspd=95\ \vct=112\ Which animal pulls Santa's sleigh? Is it a penguin, a reindeer, or a tiger?
+
+    u1:({a} penguin)
+        $quizStage=feedback2wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is reindeer. Thank you for trying!
+        $quizStage=q3
+        ^gotoReactivate(QUESTION_3)
+
+    u1:({a} reindeer)
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback2correct
+        \rspd=95\ \vct=112\ Excellent! Santa couldn't deliver presents without them!
+        $quizStage=q3
+        ^gotoReactivate(QUESTION_3)
+
+    u1:({a} tiger)
+        $quizStage=feedback2wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is reindeer. Thank you for trying!
+        $quizStage=q3
+        ^gotoReactivate(QUESTION_3)
+
+    u1:(e:onQuizQ2A) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+        $quizStage=feedback2wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is reindeer. Thank you for trying!
+        $quizStage=q3
+        ^gotoReactivate(QUESTION_3)
+
+    u1:(e:onQuizQ2B) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback2correct
+        \rspd=95\ \vct=112\ Excellent! Santa couldn't deliver presents without them!
+        $quizStage=q3
+        ^gotoReactivate(QUESTION_3)
+
+    u1:(e:onQuizQ2C) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+        $quizStage=feedback2wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is reindeer. Thank you for trying!
+        $quizStage=q3
+        ^gotoReactivate(QUESTION_3)
+
+    u1:(e:Dialog/NotUnderstood)
+        \rspd=95\ \vct=112\ Sorry, I didn't catch that. No problem! You can say one of the answers, or tap one on my tablet. ^stayInScope
+
+    u1:(e:Dialog/NotUnderstood2)
+        \rspd=95\ \vct=112\ That's okay. Let's use the tablet. Please tap one of the three answers. ^stayInScope
+
+    u1:(e:Dialog/NotSpeaking10)
+        \rspd=95\ \vct=112\ Take your time. I'm still listening. You can say an answer or tap one of the choices on my tablet. ^stayInScope
+
+
+# ========================================
+# QUESTION 3
+# ========================================
+
+proposal: %QUESTION_3
+
+    \rspd=95\ \vct=112\ What do people put at the top of a Christmas tree? Is it a bell, a hat, or a star?
+
+    u1:([bell hat])
+        $quizStage=feedback3wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is star. Thank you for trying!
+        $quizStage=q4
+        ^gotoReactivate(QUESTION_4)
+
+    u1:(star)
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback3correct
+        \rspd=95\ \vct=112\ Fantastic! You got it! Every Christmas tree needs a little sparkle!
+        $quizStage=q4
+        ^gotoReactivate(QUESTION_4)
+
+    u1:([e:onQuizQ3A e:onQuizQ3B]) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+        $quizStage=feedback3wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is star. Thank you for trying!
+        $quizStage=q4
+        ^gotoReactivate(QUESTION_4)
+
+    u1:(e:onQuizQ3C) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback3correct
+        \rspd=95\ \vct=112\ Fantastic! You got it! Every Christmas tree needs a little sparkle!
+        $quizStage=q4
+        ^gotoReactivate(QUESTION_4)
+
+    u1:(e:Dialog/NotUnderstood)
+        \rspd=95\ \vct=112\ Sorry, I didn't catch that. No problem! You can say one of the answers, or tap one on my tablet. ^stayInScope
+
+    u1:(e:Dialog/NotUnderstood2)
+        \rspd=95\ \vct=112\ That's okay. Let's use the tablet. Please tap one of the three answers. ^stayInScope
+
+    u1:(e:Dialog/NotSpeaking10)
+        \rspd=95\ \vct=112\ Take your time. I'm still listening. You can say an answer or tap one of the choices on my tablet. ^stayInScope
+
+
+# ========================================
+# QUESTION 4
+# ========================================
+
+proposal: %QUESTION_4
+
+    \rspd=95\ \vct=112\ What colour is Rudolph's nose? Is it red, blue, or green?
+
+    u1:(red)
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback4correct
+        \rspd=95\ \vct=112\ Wonderful! Rudolph's red nose lights the way for Santa!
+        $quizStage=q5
+        ^gotoReactivate(QUESTION_5)
+
+    u1:([blue green])
+        $quizStage=feedback4wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is red. Thank you for trying!
+        $quizStage=q5
+        ^gotoReactivate(QUESTION_5)
+
+    u1:(e:onQuizQ4A) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback4correct
+        ^run(animations/Stand/Gestures/Applause_1)
+        \rspd=95\ \vct=112\ Wonderful! Rudolph's red nose lights the way for Santa!
+        $quizStage=q5
+        ^gotoReactivate(QUESTION_5)
+
+    u1:([e:onQuizQ4B e:onQuizQ4C]) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+        $quizStage=feedback4wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is red. Thank you for trying!
+        $quizStage=q5
+        ^gotoReactivate(QUESTION_5)
+
+    u1:(e:Dialog/NotUnderstood)
+        \rspd=95\ \vct=112\ Sorry, I didn't catch that. No problem! You can say one of the answers, or tap one on my tablet. ^stayInScope
+
+    u1:(e:Dialog/NotUnderstood2)
+        \rspd=95\ \vct=112\ That's okay. Let's use the tablet. Please tap one of the three answers. ^stayInScope
+
+    u1:(e:Dialog/NotSpeaking10)
+        \rspd=95\ \vct=112\ Take your time. I'm still listening. You can say an answer or tap one of the choices on my tablet. ^stayInScope
+
+
+# ========================================
+# QUESTION 5
+# ========================================
+
+proposal: %QUESTION_5
+
+    \rspd=95\ \vct=112\ Where does Santa enter the house? Through a window, a chimney, or the front door?
+
+    u1:(window)
+        $quizStage=feedback5wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is chimney. Thank you for trying!
+        $quizStage=results
+        ^gotoReactivate(QUIZ_RESULTS)
+
+    u1:(chimney)
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback5correct
+        \rspd=95\ \vct=112\ Yes! You got it! Do not forget to leave some cookies by the fireplace!
+        $quizStage=results
+        ^gotoReactivate(QUIZ_RESULTS)
+
+    u1:({the} front door)
+        $quizStage=feedback5wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is chimney. Thank you for trying!
+        $quizStage=results
+        ^gotoReactivate(QUIZ_RESULTS)
+
+    u1:(e:onQuizQ5A) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+        $quizStage=feedback5wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is chimney. Thank you for trying!
+        $quizStage=results
+        ^gotoReactivate(QUIZ_RESULTS)
+
+    u1:(e:onQuizQ5B) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+
+        ^first["$quizScore==0 $quizScore=1" "$quizScore==1 $quizScore=2" "$quizScore==2 $quizScore=3" "$quizScore==3 $quizScore=4" "$quizScore==4 $quizScore=5" "$quizScore==5 $quizScore=5"]
+
+        $quizStage=feedback5correct
+        \rspd=95\ \vct=112\ Yes! You got it! Do not forget to leave some cookies by the fireplace!
+        $quizStage=results
+        ^gotoReactivate(QUIZ_RESULTS)
+
+    u1:(e:onQuizQ5C) ^sCall(ALMemory.raiseEvent("pepperAck", 1))
+        $quizStage=feedback5wrong
+        \rspd=95\ \vct=112\ Good try but the correct answer is chimney. Thank you for trying!
+        $quizStage=results
+        ^gotoReactivate(QUIZ_RESULTS)
+
+    u1:(e:Dialog/NotUnderstood)
+        \rspd=95\ \vct=112\ Sorry, I didn't catch that. No problem! You can say one of the answers, or tap one on my tablet. ^stayInScope
+
+    u1:(e:Dialog/NotUnderstood2)
+        \rspd=95\ \vct=112\ That's okay. Let's use the tablet. Please tap one of the three answers. ^stayInScope
+
+    u1:(e:Dialog/NotSpeaking10)
+        \rspd=95\ \vct=112\ Take your time. I'm still listening. You can say an answer or tap one of the choices on my tablet. ^stayInScope
+
+
+# ========================================
+# RESULTS
+# ========================================
+
+proposal: %QUIZ_RESULTS
+
+    \rspd=95\ \vct=112\ You did a wonderful job! \pau=300\ You scored $quizScore out of five! \pau=1500\
+
+    $quizStage=results
+    $backToMenu=1 $onStopped=1

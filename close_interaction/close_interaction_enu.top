@@ -1,0 +1,97 @@
+topic: ~close_interaction()
+language: enu
+
+concept:(closeYes) [yes yeah sure ok okay "of course" "let's do it" "why not"]
+concept:(closeNo) [no nope "no thanks" "no thank you" "not now"]
+concept:(poseHooray) [hooray "arms up" celebrate "hooray pose"]
+concept:(poseHello) [hello wave "say hello" "hand up" "hello pose"]
+concept:(poseSalute) [peace "peace sign" "two fingers" victory salute "peace pose"]
+concept:(poseNotYet) ["not yet" wait "hold on" "a bit longer" longer]
+concept:(poseAgain) ["another photo" "another one" "another pose" "take another" retake again "one more photo" "new pose" "different pose"]
+
+# The "Closing" Show Web View box opens html/pages/closing.html.
+# $closingStage changes the screen. ^sCall(...luckyNumber...) shows the sentence on the tablet.
+u:(e:onStart) \rspd=95\ \vct=112\ \pau=300\ Before you go, \pau=200\ I have a little surprise for you! \pau=400\ $closingStage=number ^gotoReactivate(ASK_NUMBER)
+
+proposal: %ASK_NUMBER \rspd=95\ \vct=112\ Pick a lucky number, \pau=150\ from 1 to 10!
+    u1:(1) ^goto(L1)
+    u1:(one) ^goto(L1)
+    u1:(2) ^goto(L2)
+    u1:(two) ^goto(L2)
+    u1:(3) ^goto(L3)
+    u1:(three) ^goto(L3)
+    u1:(4) ^goto(L4)
+    u1:(four) ^goto(L4)
+    u1:(5) ^goto(L5)
+    u1:(five) ^goto(L5)
+    u1:(6) ^goto(L6)
+    u1:(six) ^goto(L6)
+    u1:(7) ^goto(L7)
+    u1:(seven) ^goto(L7)
+    u1:(8) ^goto(L8)
+    u1:(eight) ^goto(L8)
+    u1:(9) ^goto(L9)
+    u1:(nine) ^goto(L9)
+    u1:(10) ^goto(L10)
+    u1:(ten) ^goto(L10)
+    u1:(e:Dialog/NotUnderstood) \rspd=95\ \vct=112\ Oops! \pau=150\ Which number? ^stayInScope
+
+# tablet taps raise onLuckyNumberN; spoken numbers jump here with ^goto
+u:(e:onLuckyNumber1) %L1 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 1)) One! \pau=300\ Your smile brings extra sparkle to the world! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber2) %L2 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 2)) Two! \pau=300\ May your day be filled with twice the joy! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber3) %L3 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 3)) Three! \pau=300\ You deserve peace, kindness and happiness! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber4) %L4 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 4)) Four! \pau=300\ Sending you a warm Christmas hug! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber5) %L5 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 5)) Five! \pau=300\ You make this moment brighter! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber6) %L6 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 6)) Six! \pau=300\ Like a snowflake, you are wonderfully unique! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber7) %L7 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 7)) Seven! \pau=300\ May some Christmas magic find you today! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber8) %L8 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 8)) Eight! \pau=300\ Wishing you warmth, love and good health! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber9) %L9 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 9)) Nine! \pau=300\ This moment with you is a lovely gift! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+u:(e:onLuckyNumber10) %L10 ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("luckyNumber", 10)) Ten! \pau=300\ A perfect ten, for a perfect person! \pau=1200\ $closingStage=photoOffer ^gotoReactivate(ASK_PHOTO)
+
+proposal: %ASK_PHOTO \rspd=95\ \vct=112\ Would you like a Christmas photo with me?
+    u1:(~closeYes) ^goto(PHOTO_YES)
+    u1:(~closeNo) ^goto(PHOTO_NO)
+
+# "photo" starts the countdown on the tablet: Three, Two, One, Cheese!
+u:(e:onPhotoConsentYes) %PHOTO_YES ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Wonderful! \pau=300\ Look at my camera, \pau=150\ and smile. \pau=200\ $closingStage=photo
+u:(e:onPhotoConsentNo) %PHOTO_NO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ No problem! \pau=200\ No photo today. \pau=900\ $closingStage=feedback ^gotoReactivate(FEEDBACK)
+
+u:(e:onPepperPhotoCaptured) \rspd=95\ \vct=112\ Lovely! \pau=250\ Add the Christmas frame, \pau=150\ or take it again.
+u:(e:onPhotoShared) \rspd=95\ \vct=112\ Your photo is ready! \pau=250\ Scan the code with your phone!
+u:(e:onTabletDone) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Perfect! \pau=500\ $closingStage=poseOffer ^gotoReactivate(ASK_POSE)
+
+# ===== photo with Pepper, on the patient's phone: Pepper strikes a pose =====
+# posePick tells the tablet which pose: it moves Pepper, holds still, counts 15 s, then raises onPoseTimeUp.
+proposal: %ASK_POSE \rspd=95\ \vct=112\ Do you want a picture with me, \pau=150\ on your phone?
+    u1:(~closeYes) ^goto(POSE_YES)
+    u1:(~closeNo) ^goto(POSE_NO)
+
+u:(e:onPoseOfferYes) %POSE_YES ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Yay! \pau=200\ $closingStage=poseChoose ^gotoReactivate(CHOOSE_POSE)
+u:(e:onPoseOfferNo) %POSE_NO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Okay! \pau=500\ $closingStage=feedback ^gotoReactivate(FEEDBACK)
+
+proposal: %CHOOSE_POSE \rspd=95\ \vct=112\ Pick my pose! \pau=200\ Hooray, \pau=100\ hello, \pau=100\ or peace?
+    u1:(~poseHooray) ^goto(POSE_HOORAY)
+    u1:(~poseHello) ^goto(POSE_HELLO)
+    u1:(~poseSalute) ^goto(POSE_SALUTE)
+    u1:(e:Dialog/NotUnderstood) \rspd=95\ \vct=112\ Which pose? \pau=150\ You can tap it! ^stayInScope
+
+u:(e:onPoseHooray) %POSE_HOORAY ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Hooray! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "hooray"))
+u:(e:onPoseHello) %POSE_HELLO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Hello pose! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "hello"))
+u:(e:onPoseSalute) %POSE_SALUTE ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Peace! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "salute"))
+
+# 15 s are over (the tablet counts). ^mode(disabled): Pepper talks without moving, so the pose stays.
+u:(e:onPoseTimeUp) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $closingStage=poseDone ^gotoReactivate(ASK_POSE_DONE)
+proposal: %ASK_POSE_DONE \rspd=95\ \vct=112\ ^mode(disabled) All done? \pau=200\ Or say: \pau=100\ another photo!
+    u1:(~closeYes) ^goto(POSE_FINISHED)
+    u1:(~poseNotYet) ^goto(POSE_MORE)
+    u1:(~poseAgain) ^goto(POSE_AGAIN)
+    u1:(~closeNo) ^goto(POSE_MORE)
+
+u:(e:onPoseDoneYes) %POSE_FINISHED ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("poseRelease", 1)) \rspd=95\ \vct=112\ ^mode(disabled) Great! \pau=200\ I hope I looked good! \pau=500\ $closingStage=feedback ^gotoReactivate(FEEDBACK)
+u:(e:onPoseDoneNo) %POSE_MORE ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^mode(disabled) Okay! \pau=150\ I will hold it a little longer! ^sCall(ALMemory.raiseEvent("poseMore", 1))
+u:(e:onPoseAgain) %POSE_AGAIN ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("poseRelease", 1)) \rspd=95\ \vct=112\ ^mode(disabled) Sure! \pau=200\ Another one! \pau=300\ $closingStage=poseChoose ^gotoReactivate(CHOOSE_POSE)
+u:(e:onPoseTired) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("poseRelease", 1)) \rspd=95\ \vct=112\ ^mode(disabled) Phew! \pau=200\ My arms are tired! \pau=300\ I hope you got a great picture! \pau=500\ $closingStage=feedback ^gotoReactivate(FEEDBACK)
+
+proposal: %FEEDBACK \rspd=95\ \vct=112\ Did you have fun with me? \pau=200\ Tap a face!
+
+u:(e:onEmojiSelected) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ $closingStage=complete Thank you! \pau=400\ I loved our time together. \pau=400\ ^start(animations/Stand/Gestures/Hey_1) Merry Christmas! \pau=200\ Goodbye! ^wait(animations/Stand/Gestures/Hey_1) \pau=2500\ $onStopped=1
