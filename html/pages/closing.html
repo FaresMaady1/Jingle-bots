@@ -1,280 +1,435 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#0b4936">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>Christmas Closing with Pepper</title>
-  <link rel="stylesheet" type="text/css" href="../css/closing.css?v=7">
-  
-</head>
-<body class="closing-body page-number">
-  <div class="snow snow-one" aria-hidden="true">❄</div>
-  <div class="snow snow-two" aria-hidden="true">✦</div>
-  <div class="snow snow-three" aria-hidden="true">❄</div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+        <meta name="theme-color" content="#0b4936" />
+        <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <meta http-equiv="Expires" content="0" />
+        <title>Christmas Closing with Pepper</title>
+        <link rel="stylesheet" type="text/css" href="../css/closing.css?v=7" />
+    </head>
+    <body class="closing-body page-number">
+        <div class="snow snow-one" aria-hidden="true">❄</div>
+        <div class="snow snow-two" aria-hidden="true">✦</div>
+        <div class="snow snow-three" aria-hidden="true">❄</div>
 
-  <div id="screen-number" class="stage-screen active" data-stage="number">
-<section aria-labelledby="number-title" class="closing-card welcome-card">
-<header class="closing-header">
-<div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 🎄</div>
-<h1 id="number-title">Pick a Lucky<br/>Christmas Number!</h1>
-<p class="header-subtitle">Say it or tap it!</p>
-</header>
-<div aria-label="Choose a number from one to ten" class="number-grid" role="group">
-<button class="number-button" data-number="1" type="button">1</button>
-<button class="number-button" data-number="2" type="button">2</button>
-<button class="number-button" data-number="3" type="button">3</button>
-<button class="number-button" data-number="4" type="button">4</button>
-<button class="number-button" data-number="5" type="button">5</button>
-<button class="number-button" data-number="6" type="button">6</button>
-<button class="number-button" data-number="7" type="button">7</button>
-<button class="number-button" data-number="8" type="button">8</button>
-<button class="number-button" data-number="9" type="button">9</button>
-<button class="number-button" data-number="10" type="button">10</button>
-</div>
-<p aria-live="polite" class="number-status" id="numberStatus" role="status"></p>
-<div class="lucky-card hidden" id="luckyCard"><div class="lucky-number" id="luckyNumber"></div><p class="lucky-text" id="luckyText"></p></div>
-</section>
-</div>
-  <div id="screen-photo-offer" class="stage-screen" data-stage="photo-offer">
-<main class="closing-shell">
-  <section class="closing-card offer-card" aria-labelledby="offer-title">
-    <header class="closing-header">
-      <div class="header-emblem" aria-hidden="true">
-        <svg class="tree-art" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <path d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z" fill="#F3C84B" stroke="#B98519" stroke-width="2"/>
-          <path d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z" fill="#238452" stroke="#155A3B" stroke-width="3" stroke-linejoin="round"/>
-          <path d="M50 38 L50 93" stroke="#8BCB84" stroke-width="3" opacity=".8"/>
-          <circle cx="40" cy="57" r="4.5" fill="#F5D35D"/><circle cx="61" cy="65" r="4.5" fill="#D94348"/>
-          <circle cx="43" cy="81" r="4.5" fill="#D94348"/><circle cx="61" cy="86" r="4.5" fill="#F5D35D"/>
-          <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A"/>
-        </svg>
-        <span>✦</span>
-        <svg class="gift-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <path d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-          <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-          <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-          <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-        </svg>
-      </div>
-      <h1 id="offer-title">Let's Make a<br>Christmas Memory!</h1>
-    </header>
-    <div class="hero-icon" aria-hidden="true">
-      <svg class="camera-art" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" focusable="false">
-        <path d="M22 26 H39 L47 15 H76 L84 26 H98 C105 26 110 31 110 38 V77 C110 84 105 89 98 89 H22 C15 89 10 84 10 77 V38 C10 31 15 26 22 26 Z" fill="#C9232B" stroke="#8F1821" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M45 16 H76 L82 27 H38 Z" fill="#F1C545" stroke="#B47C12" stroke-width="3" stroke-linejoin="round"/>
-        <circle cx="60" cy="56" r="23" fill="#F1C545" stroke="#8F1821" stroke-width="5"/>
-        <circle cx="60" cy="56" r="15" fill="#1D684B" stroke="#FFF0BC" stroke-width="4"/>
-        <circle cx="55" cy="50" r="5" fill="#BFE6D0" opacity=".9"/>
-        <circle cx="94" cy="39" r="4" fill="#FFE58B"/>
-        <path d="M18 75 Q24 82 34 82" fill="none" stroke="#F7B5A8" stroke-width="3" stroke-linecap="round"/>
-      </svg>
-    </div>
-    <h2>Would you like a photo with me?</h2>
-    <p class="lead">With a Christmas frame, to keep on your phone.</p>
-    <div class="consent-actions">
-      <button class="action-button primary-button consent-button" id="photoConsentYes" type="button">
-        <svg class="button-gift-art" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" focusable="false">
-          <path d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-          <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-          <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-          <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-        </svg>
-        Yes, let's take a photo!
-      </button>
-      <button class="action-button secondary-button consent-button" id="photoConsentNo" type="button">No, thank you</button>
-    </div>
-    <p class="number-status" id="consentStatus" role="status" aria-live="polite"></p>
-  </section>
-</main></div>
-  <div id="screen-photo" class="stage-screen" data-stage="photo">
-<section aria-labelledby="photo-title" class="closing-card photo-card" id="photoFlow">
-<header class="closing-header">
-<div aria-hidden="true" class="header-emblem">
-  <svg class="tree-art" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <path d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z" fill="#F3C84B" stroke="#B98519" stroke-width="2"/>
-    <path d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z" fill="#238452" stroke="#155A3B" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="40" cy="57" r="4.5" fill="#F5D35D"/><circle cx="61" cy="65" r="4.5" fill="#D94348"/><circle cx="43" cy="81" r="4.5" fill="#D94348"/><circle cx="61" cy="86" r="4.5" fill="#F5D35D"/>
-    <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A"/>
-  </svg>
-  <span>✦</span>
-  <svg class="gift-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <path d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-    <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-    <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-    <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-  </svg>
-</div>
-<h1>Smile!</h1>
-</header>
-<div class="photo-layout">
-<div class="photo-instructions">
-<h2 id="photo-title">Look at my camera</h2>
-<p class="lead">I will count to three.</p>
-<div class="camera-actions">
-<button class="action-button secondary-button hidden" id="choosePhoto" type="button">Choose another photo</button>
-<input accept="image/*" capture="user" class="visually-hidden" id="photoInput" type="file"/>
-</div>
-<p aria-live="polite" class="status-line" id="photoStatus" role="status"></p>
-</div>
-<div class="photo-stage" id="photoStage">
-<div class="stage-placeholder" id="photoPlaceholder">
-<div aria-hidden="true" class="camera-icon">
-  <svg class="camera-art camera-placeholder-art" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" focusable="false">
-    <path d="M22 26 H39 L47 15 H76 L84 26 H98 C105 26 110 31 110 38 V77 C110 84 105 89 98 89 H22 C15 89 10 84 10 77 V38 C10 31 15 26 22 26 Z" fill="#C9232B" stroke="#8F1821" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M45 16 H76 L82 27 H38 Z" fill="#F1C545" stroke="#B47C12" stroke-width="3" stroke-linejoin="round"/>
-    <circle cx="60" cy="56" r="23" fill="#F1C545" stroke="#8F1821" stroke-width="5"/><circle cx="60" cy="56" r="15" fill="#1D684B" stroke="#FFF0BC" stroke-width="4"/><circle cx="55" cy="50" r="5" fill="#BFE6D0"/>
-  </svg>
-</div>
-<strong>Get ready&hellip;</strong>
-</div>
-<canvas class="hidden" id="photoCanvas"></canvas>
-<img alt="Preview of your Christmas-framed photo" class="hidden" id="photoPreview"/>
-<div aria-hidden="true" class="stage-sparkles">✦ ✧ ✦</div>
-<div class="countdown hidden" id="countdown"></div>
-<div class="flash" id="flash"></div>
-</div>
-</div>
-<div class="photo-bottom-actions hidden" id="photoReviewActions">
-<button class="action-button secondary-button" id="retakePhoto" type="button">Retake photo</button>
-<button class="action-button primary-button" id="addFrame" type="button">✦ Add Christmas frame</button>
-</div>
-</section>
-<section aria-labelledby="share-title" class="closing-card share-card hidden" id="shareCard">
-<header class="closing-header">
-<div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 🎄</div>
-<h1>Your Christmas Photo!</h1>
-</header>
-<div class="share-layout">
-<div class="share-copy">
-<div aria-hidden="true" class="hero-icon"><svg class="gift-art" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="50" cy="91" rx="31" ry="5" fill="#153d2f" opacity=".16"/>
-  <path d="M49 37 C25 10 8 26 25 42 C34 50 44 45 50 39 C56 45 67 50 76 42 C93 26 75 10 51 37 Z" fill="#C9232B" stroke="#941923" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="19" y="43" width="62" height="43" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-  <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-  <path d="M43 37 H57 V86 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-  <path d="M20 63 H80 V72 H20 Z" fill="#F1C545" opacity=".92"/>
-  <circle cx="50" cy="37" r="7" fill="#FFE58B" stroke="#B47C12" stroke-width="2"/>
-  <path d="M10 23 L13 17 L16 23 L22 26 L16 29 L13 35 L10 29 L4 26 Z" fill="#F1C545"/>
-  <path d="M82 17 L84 13 L86 17 L90 19 L86 21 L84 25 L82 21 L78 19 Z" fill="#F1C545"/>
-</svg></div>
-<h2 id="share-title">Scan to keep your photo</h2>
-<p aria-live="polite" class="status-line" id="shareStatus" role="status">Preparing your photo…</p>
-<a class="photo-link hidden" href="#" id="photoLink" rel="noopener" target="_blank">Open photo link</a>
-<a class="action-button secondary-button hidden" download="pepper-christmas-photo.png" href="#" id="savePhoto">Save photo on tablet</a>
-<button class="action-button primary-button" id="finishShare" type="button">I’ve scanned the QR code</button>
-</div>
-<div aria-label="Photo sharing QR code" class="qr-card">
-<div class="qr-inner">
-<img alt="Scan this QR code to open your Christmas photo" class="hidden" id="qrCode"/>
-<div class="qr-placeholder" id="qrPlaceholder"><svg class="gift-art" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <ellipse cx="50" cy="91" rx="31" ry="5" fill="#153d2f" opacity=".16"/>
-  <path d="M49 37 C25 10 8 26 25 42 C34 50 44 45 50 39 C56 45 67 50 76 42 C93 26 75 10 51 37 Z" fill="#C9232B" stroke="#941923" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="19" y="43" width="62" height="43" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-  <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-  <path d="M43 37 H57 V86 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-  <path d="M20 63 H80 V72 H20 Z" fill="#F1C545" opacity=".92"/>
-  <circle cx="50" cy="37" r="7" fill="#FFE58B" stroke="#B47C12" stroke-width="2"/>
-  <path d="M10 23 L13 17 L16 23 L22 26 L16 29 L13 35 L10 29 L4 26 Z" fill="#F1C545"/>
-  <path d="M82 17 L84 13 L86 17 L90 19 L86 21 L84 25 L82 21 L78 19 Z" fill="#F1C545"/>
-</svg><strong>QR code</strong><small>Preparing your code…</small></div>
-</div>
-<div class="qr-caption">SCAN ME</div>
-</div>
-</div>
-<p class="privacy-note">Your phone must be on the same Wi-Fi as Pepper.</p>
-</section>
-</div>
-  <!-- ===== photo with Pepper, on the patient's phone: Pepper strikes a pose ===== -->
-  <div id="screen-pose-offer" class="stage-screen" data-stage="pose-offer">
-<main class="closing-shell">
-  <section class="closing-card offer-card pose-card" aria-labelledby="pose-offer-title">
-    <header class="closing-header">
-      <div class="header-emblem" aria-hidden="true">&#x1F4F1; <span>&#x2726;</span> &#x1F384;</div>
-      <h1 id="pose-offer-title">A Picture With Me?</h1>
-    </header>
-    <div class="pose-hero" aria-hidden="true">&#x1F4F7;</div>
-    <h2>Take a photo with me on your phone!</h2>
-    <p class="lead">I will strike a pose for you.</p>
-    <div class="consent-actions">
-      <button class="action-button primary-button consent-button" id="poseOfferYes" type="button">Yes, let&rsquo;s do it!</button>
-      <button class="action-button secondary-button consent-button" id="poseOfferNo" type="button">No, thank you</button>
-    </div>
-  </section>
-</main></div>
-  <div id="screen-pose-choose" class="stage-screen" data-stage="pose-choose">
-<section class="closing-card pose-card" aria-labelledby="pose-choose-title">
-  <header class="closing-header">
-    <div class="header-emblem" aria-hidden="true">&#x1F384; <span>&#x2726;</span> &#x1F384;</div>
-    <h1 id="pose-choose-title">Pick My Pose!</h1>
-    <p class="header-subtitle">Say it or tap it!</p>
-  </header>
-  <div class="pose-grid" role="group" aria-label="Choose Pepper's pose">
-    <button class="pose-button" data-pose="hooray" type="button"><span>&#x1F64C;</span><strong>Hooray!</strong></button>
-    <button class="pose-button" data-pose="hello" type="button"><span>&#x1F44B;</span><strong>Hello!</strong></button>
-    <button class="pose-button" data-pose="salute" type="button"><span>&#x270C;&#xFE0F;</span><strong>Peace!</strong></button>
-  </div>
-</section></div>
-  <div id="screen-pose" class="stage-screen" data-stage="pose">
-<section class="closing-card pose-card" aria-labelledby="poseName">
-  <header class="closing-header">
-    <div class="header-emblem" aria-hidden="true">&#x1F4F7; <span>&#x2726;</span> &#x1F4F7;</div>
-    <h1 id="poseName">Hooray!</h1>
-  </header>
-  <div class="pose-now"><span id="poseEmoji" aria-hidden="true">&#x1F64C;</span></div>
-  <div class="pose-count" id="poseCount">15</div>
-  <div class="pose-bar" aria-hidden="true"><div id="poseBar"></div></div>
-  <p class="lead pose-hint" id="poseHint" role="status" aria-live="polite">Get your phone ready&hellip;</p>
-</section></div>
-  <div id="screen-pose-done" class="stage-screen" data-stage="pose-done">
-<main class="closing-shell">
-  <section class="closing-card offer-card pose-card" aria-labelledby="pose-done-title">
-    <header class="closing-header">
-      <div class="header-emblem" aria-hidden="true">&#x1F384; <span>&#x2726;</span> &#x1F384;</div>
-      <h1 id="pose-done-title">All Done?</h1>
-    </header>
-    <div class="pose-hero" aria-hidden="true">&#x1F4F7;</div>
-    <h2>Did you get your photo?</h2>
-    <div class="consent-actions">
-      <button class="action-button primary-button consent-button" id="poseDoneYes" type="button">&#x2714; All done!</button>
-      <button class="action-button secondary-button consent-button" id="poseDoneNo" type="button">&#x23F3; Hold longer</button>
-      <button class="action-button secondary-button consent-button" id="poseAgain" type="button">&#x1F504; Another photo</button>
-    </div>
-  </section>
-</main></div>
-  <div id="screen-feedback" class="stage-screen" data-stage="feedback">
-<section aria-labelledby="feedback-title" class="closing-card feedback-card">
-<header class="closing-header">
-<div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 💛</div>
-<h1 id="feedback-title">Did you have fun?</h1>
-</header>
-<div aria-label="Rate your experience" class="emoji-grid" role="group">
-<button aria-label="Excellent" class="emoji-button" data-rating="very_happy" type="button"><span>😁</span><strong>Excellent</strong></button>
-<button aria-label="Good" class="emoji-button" data-rating="happy" type="button"><span>😊</span><strong>Good</strong></button>
-<button aria-label="Neutral" class="emoji-button" data-rating="neutral" type="button"><span>😐</span><strong>Neutral</strong></button>
-<button aria-label="Poor" class="emoji-button" data-rating="sad" type="button"><svg class="emoji-art" viewBox="0 0 100 100" role="img" aria-label="Sad face" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="44" fill="#FFD66B" stroke="#C8892C" stroke-width="4"/><ellipse cx="34" cy="40" rx="4.5" ry="6" fill="#49362B"/><ellipse cx="66" cy="40" rx="4.5" ry="6" fill="#49362B"/><path d="M29 72 Q50 48 71 72" fill="none" stroke="#49362B" stroke-width="5" stroke-linecap="round"/></svg><strong>Poor</strong></button>
-<button aria-label="Very poor" class="emoji-button" data-rating="very_sad" type="button"><span>😢</span><strong>Very poor</strong></button>
-</div>
-<p aria-live="polite" class="feedback-note" id="feedbackStatus" role="status"></p>
-</section>
-</div>
-  <div id="screen-complete" class="stage-screen" data-stage="complete">
-<section class="closing-card complete-card">
-<header class="closing-header">
-<div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 🎄</div>
-<h1>Thank You!</h1>
-<p class="header-subtitle">I loved our time together!</p>
-</header>
-<div class="hero-icon"><svg class="santa-art" viewBox="0 0 160 160" role="img" aria-label="Festive Santa illustration" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="80" r="74" fill="#FFF1D0" stroke="#E5C76C" stroke-width="5"/><path d="M40 67 C43 29 70 17 97 28 C113 34 122 48 124 67 Z" fill="#C9232B"/><path d="M41 64 C61 58 101 58 124 66 C126 75 117 82 105 80 L53 79 C43 78 37 72 41 64 Z" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3"/><circle cx="122" cy="48" r="12" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3"/><ellipse cx="81" cy="83" rx="39" ry="38" fill="#F2BD91"/><path d="M45 85 C48 111 63 132 82 137 C102 132 116 111 119 85 C110 91 103 91 96 85 C88 95 72 95 64 85 C57 91 51 91 45 85 Z" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3"/><path d="M58 83 Q81 70 103 83" fill="none" stroke="#FFFDF6" stroke-width="10" stroke-linecap="round"/><ellipse cx="67" cy="78" rx="3.8" ry="5" fill="#49362B"/><ellipse cx="95" cy="78" rx="3.8" ry="5" fill="#49362B"/><circle cx="81" cy="88" r="5.5" fill="#D98069"/><path d="M70 105 Q81 113 92 105" fill="none" stroke="#9D5148" stroke-width="3.5" stroke-linecap="round"/></svg></div>
-<div class="merry-banner">MERRY CHRISTMAS <span>🎄</span></div>
-</section>
-</div>
-  <script src="/libs/qi/2/qi.js"></script>
-  <script src="../js/qr.js?v=1"></script>
-  <script src="../js/photo.js?v=3"></script>
-  <script src="../js/closing.js?v=10"></script>
-</body>
+        <div id="screen-number" class="stage-screen active" data-stage="number">
+            <section aria-labelledby="number-title" class="closing-card welcome-card">
+                <header class="closing-header">
+                    <div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 🎄</div>
+                    <h1 id="number-title">Pick a Lucky<br />Christmas Number!</h1>
+                    <p class="header-subtitle">Say it or tap it!</p>
+                </header>
+                <div aria-label="Choose a number from one to ten" class="number-grid" role="group">
+                    <button class="number-button" data-number="1" type="button">1</button>
+                    <button class="number-button" data-number="2" type="button">2</button>
+                    <button class="number-button" data-number="3" type="button">3</button>
+                    <button class="number-button" data-number="4" type="button">4</button>
+                    <button class="number-button" data-number="5" type="button">5</button>
+                    <button class="number-button" data-number="6" type="button">6</button>
+                    <button class="number-button" data-number="7" type="button">7</button>
+                    <button class="number-button" data-number="8" type="button">8</button>
+                    <button class="number-button" data-number="9" type="button">9</button>
+                    <button class="number-button" data-number="10" type="button">10</button>
+                </div>
+                <p aria-live="polite" class="number-status" id="numberStatus" role="status"></p>
+                <div class="lucky-card hidden" id="luckyCard">
+                    <div class="lucky-number" id="luckyNumber"></div>
+                    <p class="lucky-text" id="luckyText"></p>
+                </div>
+            </section>
+        </div>
+        <div id="screen-photo-offer" class="stage-screen" data-stage="photo-offer">
+            <main class="closing-shell">
+                <section class="closing-card offer-card" aria-labelledby="offer-title">
+                    <header class="closing-header">
+                        <div class="header-emblem" aria-hidden="true">
+                            <svg class="tree-art" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                <path
+                                    d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z"
+                                    fill="#F3C84B"
+                                    stroke="#B98519"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z"
+                                    fill="#238452"
+                                    stroke="#155A3B"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
+                                <path d="M50 38 L50 93" stroke="#8BCB84" stroke-width="3" opacity=".8" />
+                                <circle cx="40" cy="57" r="4.5" fill="#F5D35D" />
+                                <circle cx="61" cy="65" r="4.5" fill="#D94348" />
+                                <circle cx="43" cy="81" r="4.5" fill="#D94348" />
+                                <circle cx="61" cy="86" r="4.5" fill="#F5D35D" />
+                                <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A" />
+                            </svg>
+                            <span>✦</span>
+                            <svg class="gift-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                <path
+                                    d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                />
+                                <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <h1 id="offer-title">Let's Make a<br />Christmas Memory!</h1>
+                    </header>
+                    <div class="hero-icon" aria-hidden="true">
+                        <svg class="camera-art" viewBox="0 0 120 96" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <path
+                                d="M22 26 H39 L47 15 H76 L84 26 H98 C105 26 110 31 110 38 V77 C110 84 105 89 98 89 H22 C15 89 10 84 10 77 V38 C10 31 15 26 22 26 Z"
+                                fill="#C9232B"
+                                stroke="#8F1821"
+                                stroke-width="4"
+                                stroke-linejoin="round"
+                            />
+                            <path d="M45 16 H76 L82 27 H38 Z" fill="#F1C545" stroke="#B47C12" stroke-width="3" stroke-linejoin="round" />
+                            <circle cx="60" cy="56" r="23" fill="#F1C545" stroke="#8F1821" stroke-width="5" />
+                            <circle cx="60" cy="56" r="15" fill="#1D684B" stroke="#FFF0BC" stroke-width="4" />
+                            <circle cx="55" cy="50" r="5" fill="#BFE6D0" opacity=".9" />
+                            <circle cx="94" cy="39" r="4" fill="#FFE58B" />
+                            <path d="M18 75 Q24 82 34 82" fill="none" stroke="#F7B5A8" stroke-width="3" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <h2>Would you like a photo with me?</h2>
+                    <p class="lead">With a Christmas frame, to keep on your phone.</p>
+                    <div class="consent-actions">
+                        <button class="action-button primary-button consent-button" id="photoConsentYes" type="button">
+                            <svg
+                                class="button-gift-art"
+                                viewBox="0 0 100 100"
+                                aria-hidden="true"
+                                xmlns="http://www.w3.org/2000/svg"
+                                focusable="false"
+                            >
+                                <path
+                                    d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                />
+                                <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                            </svg>
+                            Yes, let's take a photo!
+                        </button>
+                        <button class="action-button secondary-button consent-button" id="photoConsentNo" type="button">
+                            No, thank you
+                        </button>
+                    </div>
+                    <p class="number-status" id="consentStatus" role="status" aria-live="polite"></p>
+                </section>
+            </main>
+        </div>
+        <div id="screen-photo" class="stage-screen" data-stage="photo">
+            <section aria-labelledby="photo-title" class="closing-card photo-card" id="photoFlow">
+                <header class="closing-header">
+                    <div aria-hidden="true" class="header-emblem">
+                        <svg class="tree-art" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <path
+                                d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z"
+                                fill="#F3C84B"
+                                stroke="#B98519"
+                                stroke-width="2"
+                            />
+                            <path
+                                d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z"
+                                fill="#238452"
+                                stroke="#155A3B"
+                                stroke-width="3"
+                                stroke-linejoin="round"
+                            />
+                            <circle cx="40" cy="57" r="4.5" fill="#F5D35D" />
+                            <circle cx="61" cy="65" r="4.5" fill="#D94348" />
+                            <circle cx="43" cy="81" r="4.5" fill="#D94348" />
+                            <circle cx="61" cy="86" r="4.5" fill="#F5D35D" />
+                            <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A" />
+                        </svg>
+                        <span>✦</span>
+                        <svg class="gift-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <path
+                                d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z"
+                                fill="#C9232B"
+                                stroke="#941923"
+                                stroke-width="3"
+                            />
+                            <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                            <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                            <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                        </svg>
+                    </div>
+                    <h1>Smile!</h1>
+                </header>
+                <div class="photo-layout">
+                    <div class="photo-instructions">
+                        <h2 id="photo-title">Look at my camera</h2>
+                        <p class="lead">I will count to three.</p>
+                        <div class="camera-actions">
+                            <button class="action-button secondary-button hidden" id="choosePhoto" type="button">
+                                Choose another photo
+                            </button>
+                            <input accept="image/*" capture="user" class="visually-hidden" id="photoInput" type="file" />
+                        </div>
+                        <p aria-live="polite" class="status-line" id="photoStatus" role="status"></p>
+                    </div>
+                    <div class="photo-stage" id="photoStage">
+                        <div class="stage-placeholder" id="photoPlaceholder">
+                            <div aria-hidden="true" class="camera-icon">
+                                <svg
+                                    class="camera-art camera-placeholder-art"
+                                    viewBox="0 0 120 96"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    focusable="false"
+                                >
+                                    <path
+                                        d="M22 26 H39 L47 15 H76 L84 26 H98 C105 26 110 31 110 38 V77 C110 84 105 89 98 89 H22 C15 89 10 84 10 77 V38 C10 31 15 26 22 26 Z"
+                                        fill="#C9232B"
+                                        stroke="#8F1821"
+                                        stroke-width="4"
+                                        stroke-linejoin="round"
+                                    />
+                                    <path
+                                        d="M45 16 H76 L82 27 H38 Z"
+                                        fill="#F1C545"
+                                        stroke="#B47C12"
+                                        stroke-width="3"
+                                        stroke-linejoin="round"
+                                    />
+                                    <circle cx="60" cy="56" r="23" fill="#F1C545" stroke="#8F1821" stroke-width="5" />
+                                    <circle cx="60" cy="56" r="15" fill="#1D684B" stroke="#FFF0BC" stroke-width="4" />
+                                    <circle cx="55" cy="50" r="5" fill="#BFE6D0" />
+                                </svg>
+                            </div>
+                            <strong>Get ready&hellip;</strong>
+                        </div>
+                        <canvas class="hidden" id="photoCanvas"></canvas>
+                        <img alt="Preview of your Christmas-framed photo" class="hidden" id="photoPreview" />
+                        <div aria-hidden="true" class="stage-sparkles">✦ ✧ ✦</div>
+                        <div class="countdown hidden" id="countdown"></div>
+                        <div class="flash" id="flash"></div>
+                    </div>
+                </div>
+                <div class="photo-bottom-actions hidden" id="photoReviewActions">
+                    <button class="action-button secondary-button" id="retakePhoto" type="button">Retake photo</button>
+                    <button class="action-button primary-button" id="addFrame" type="button">✦ Add Christmas frame</button>
+                </div>
+            </section>
+            <section aria-labelledby="share-title" class="closing-card share-card hidden" id="shareCard">
+                <header class="closing-header">
+                    <div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 🎄</div>
+                    <h1>Your Christmas Photo!</h1>
+                </header>
+                <div class="share-layout">
+                    <div class="share-copy">
+                        <div aria-hidden="true" class="hero-icon">
+                            <svg class="gift-art" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="50" cy="91" rx="31" ry="5" fill="#153d2f" opacity=".16" />
+                                <path
+                                    d="M49 37 C25 10 8 26 25 42 C34 50 44 45 50 39 C56 45 67 50 76 42 C93 26 75 10 51 37 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
+                                <rect x="19" y="43" width="62" height="43" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                <path d="M43 37 H57 V86 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                                <path d="M20 63 H80 V72 H20 Z" fill="#F1C545" opacity=".92" />
+                                <circle cx="50" cy="37" r="7" fill="#FFE58B" stroke="#B47C12" stroke-width="2" />
+                                <path d="M10 23 L13 17 L16 23 L22 26 L16 29 L13 35 L10 29 L4 26 Z" fill="#F1C545" />
+                                <path d="M82 17 L84 13 L86 17 L90 19 L86 21 L84 25 L82 21 L78 19 Z" fill="#F1C545" />
+                            </svg>
+                        </div>
+                        <h2 id="share-title">Scan to keep your photo</h2>
+                        <p aria-live="polite" class="status-line" id="shareStatus" role="status">Preparing your photo…</p>
+                        <a class="photo-link hidden" href="#" id="photoLink" rel="noopener" target="_blank">Open photo link</a>
+                        <a class="action-button secondary-button hidden" download="pepper-christmas-photo.png" href="#" id="savePhoto"
+                            >Save photo on tablet</a
+                        >
+                        <button class="action-button primary-button" id="finishShare" type="button">I’ve scanned the QR code</button>
+                    </div>
+                    <div aria-label="Photo sharing QR code" class="qr-card">
+                        <div class="qr-inner">
+                            <img alt="Scan this QR code to open your Christmas photo" class="hidden" id="qrCode" />
+                            <div class="qr-placeholder" id="qrPlaceholder">
+                                <svg class="gift-art" viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+                                    <ellipse cx="50" cy="91" rx="31" ry="5" fill="#153d2f" opacity=".16" />
+                                    <path
+                                        d="M49 37 C25 10 8 26 25 42 C34 50 44 45 50 39 C56 45 67 50 76 42 C93 26 75 10 51 37 Z"
+                                        fill="#C9232B"
+                                        stroke="#941923"
+                                        stroke-width="3"
+                                        stroke-linejoin="round"
+                                    />
+                                    <rect x="19" y="43" width="62" height="43" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                    <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                    <path d="M43 37 H57 V86 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                                    <path d="M20 63 H80 V72 H20 Z" fill="#F1C545" opacity=".92" />
+                                    <circle cx="50" cy="37" r="7" fill="#FFE58B" stroke="#B47C12" stroke-width="2" />
+                                    <path d="M10 23 L13 17 L16 23 L22 26 L16 29 L13 35 L10 29 L4 26 Z" fill="#F1C545" />
+                                    <path d="M82 17 L84 13 L86 17 L90 19 L86 21 L84 25 L82 21 L78 19 Z" fill="#F1C545" /></svg
+                                ><strong>QR code</strong><small>Preparing your code…</small>
+                            </div>
+                        </div>
+                        <div class="qr-caption">SCAN ME</div>
+                    </div>
+                </div>
+                <p class="privacy-note">Your phone must be on the same Wi-Fi as Pepper.</p>
+            </section>
+        </div>
+        <!-- ===== photo with Pepper, on the patient's phone: Pepper strikes a pose ===== -->
+        <div id="screen-pose-offer" class="stage-screen" data-stage="pose-offer">
+            <main class="closing-shell">
+                <section class="closing-card offer-card pose-card" aria-labelledby="pose-offer-title">
+                    <header class="closing-header">
+                        <div class="header-emblem" aria-hidden="true">&#x1F4F1; <span>&#x2726;</span> &#x1F384;</div>
+                        <h1 id="pose-offer-title">A Picture With Me?</h1>
+                    </header>
+                    <div class="pose-hero" aria-hidden="true">&#x1F4F7;</div>
+                    <h2>Take a photo with me on your phone!</h2>
+                    <p class="lead">I will strike a pose for you.</p>
+                    <div class="consent-actions">
+                        <button class="action-button primary-button consent-button" id="poseOfferYes" type="button">
+                            Yes, let&rsquo;s do it!
+                        </button>
+                        <button class="action-button secondary-button consent-button" id="poseOfferNo" type="button">No, thank you</button>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <div id="screen-pose-choose" class="stage-screen" data-stage="pose-choose">
+            <section class="closing-card pose-card" aria-labelledby="pose-choose-title">
+                <header class="closing-header">
+                    <div class="header-emblem" aria-hidden="true">&#x1F384; <span>&#x2726;</span> &#x1F384;</div>
+                    <h1 id="pose-choose-title">Pick My Pose!</h1>
+                    <p class="header-subtitle">Say it or tap it!</p>
+                </header>
+                <div class="pose-grid" role="group" aria-label="Choose Pepper's pose">
+                    <button class="pose-button" data-pose="hooray" type="button"><span>&#x1F64C;</span><strong>Hooray!</strong></button>
+                    <button class="pose-button" data-pose="hello" type="button"><span>&#x1F44B;</span><strong>Hello!</strong></button>
+                    <button class="pose-button" data-pose="fist" type="button"><span>&#x1F44A;</span><strong>Fist bump</strong></button>
+                </div>
+            </section>
+        </div>
+        <div id="screen-pose" class="stage-screen" data-stage="pose">
+            <section class="closing-card pose-card" aria-labelledby="poseName">
+                <header class="closing-header">
+                    <div class="header-emblem" aria-hidden="true">&#x1F4F7; <span>&#x2726;</span> &#x1F4F7;</div>
+                    <h1 id="poseName">Hooray!</h1>
+                </header>
+                <div class="pose-now"><span id="poseEmoji" aria-hidden="true">&#x1F64C;</span></div>
+                <div class="pose-count" id="poseCount">15</div>
+                <div class="pose-bar" aria-hidden="true"><div id="poseBar"></div></div>
+                <p class="lead pose-hint" id="poseHint" role="status" aria-live="polite">Get your phone ready&hellip;</p>
+            </section>
+        </div>
+        <div id="screen-pose-done" class="stage-screen" data-stage="pose-done">
+            <main class="closing-shell">
+                <section class="closing-card offer-card pose-card" aria-labelledby="pose-done-title">
+                    <header class="closing-header">
+                        <div class="header-emblem" aria-hidden="true">&#x1F384; <span>&#x2726;</span> &#x1F384;</div>
+                        <h1 id="pose-done-title">All Done?</h1>
+                    </header>
+                    <div class="pose-hero" aria-hidden="true">&#x1F4F7;</div>
+                    <h2>Did you get your photo?</h2>
+                    <div class="consent-actions">
+                        <button class="action-button primary-button consent-button" id="poseDoneYes" type="button">
+                            &#x2714; All done!
+                        </button>
+                        <button class="action-button secondary-button consent-button" id="poseDoneNo" type="button">
+                            &#x23F3; Hold longer
+                        </button>
+                        <button class="action-button secondary-button consent-button" id="poseAgain" type="button">
+                            &#x1F504; Another photo
+                        </button>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <div id="screen-feedback" class="stage-screen" data-stage="feedback">
+            <section aria-labelledby="feedback-title" class="closing-card feedback-card">
+                <header class="closing-header">
+                    <div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 💛</div>
+                    <h1 id="feedback-title">Did you have fun?</h1>
+                </header>
+                <div aria-label="Rate your experience" class="emoji-grid" role="group">
+                    <button aria-label="Excellent" class="emoji-button" data-rating="very_happy" type="button">
+                        <span>😁</span><strong>Excellent</strong>
+                    </button>
+                    <button aria-label="Good" class="emoji-button" data-rating="happy" type="button">
+                        <span>😊</span><strong>Good</strong>
+                    </button>
+                    <button aria-label="Neutral" class="emoji-button" data-rating="neutral" type="button">
+                        <span>😐</span><strong>Neutral</strong>
+                    </button>
+                    <button aria-label="Poor" class="emoji-button" data-rating="sad" type="button">
+                        <svg class="emoji-art" viewBox="0 0 100 100" role="img" aria-label="Sad face" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="44" fill="#FFD66B" stroke="#C8892C" stroke-width="4" />
+                            <ellipse cx="34" cy="40" rx="4.5" ry="6" fill="#49362B" />
+                            <ellipse cx="66" cy="40" rx="4.5" ry="6" fill="#49362B" />
+                            <path d="M29 72 Q50 48 71 72" fill="none" stroke="#49362B" stroke-width="5" stroke-linecap="round" /></svg
+                        ><strong>Poor</strong>
+                    </button>
+                    <button aria-label="Very poor" class="emoji-button" data-rating="very_sad" type="button">
+                        <span>😢</span><strong>Very poor</strong>
+                    </button>
+                </div>
+                <p aria-live="polite" class="feedback-note" id="feedbackStatus" role="status"></p>
+            </section>
+        </div>
+        <div id="screen-complete" class="stage-screen" data-stage="complete">
+            <section class="closing-card complete-card">
+                <header class="closing-header">
+                    <div aria-hidden="true" class="header-emblem">🎄 <span>✦</span> 🎄</div>
+                    <h1>Thank You!</h1>
+                    <p class="header-subtitle">I loved our time together!</p>
+                </header>
+                <div class="hero-icon">
+                    <svg
+                        class="santa-art"
+                        viewBox="0 0 160 160"
+                        role="img"
+                        aria-label="Festive Santa illustration"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <circle cx="80" cy="80" r="74" fill="#FFF1D0" stroke="#E5C76C" stroke-width="5" />
+                        <path d="M40 67 C43 29 70 17 97 28 C113 34 122 48 124 67 Z" fill="#C9232B" />
+                        <path
+                            d="M41 64 C61 58 101 58 124 66 C126 75 117 82 105 80 L53 79 C43 78 37 72 41 64 Z"
+                            fill="#FFFDF6"
+                            stroke="#E5E1D7"
+                            stroke-width="3"
+                        />
+                        <circle cx="122" cy="48" r="12" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3" />
+                        <ellipse cx="81" cy="83" rx="39" ry="38" fill="#F2BD91" />
+                        <path
+                            d="M45 85 C48 111 63 132 82 137 C102 132 116 111 119 85 C110 91 103 91 96 85 C88 95 72 95 64 85 C57 91 51 91 45 85 Z"
+                            fill="#FFFDF6"
+                            stroke="#E5E1D7"
+                            stroke-width="3"
+                        />
+                        <path d="M58 83 Q81 70 103 83" fill="none" stroke="#FFFDF6" stroke-width="10" stroke-linecap="round" />
+                        <ellipse cx="67" cy="78" rx="3.8" ry="5" fill="#49362B" />
+                        <ellipse cx="95" cy="78" rx="3.8" ry="5" fill="#49362B" />
+                        <circle cx="81" cy="88" r="5.5" fill="#D98069" />
+                        <path d="M70 105 Q81 113 92 105" fill="none" stroke="#9D5148" stroke-width="3.5" stroke-linecap="round" />
+                    </svg>
+                </div>
+                <div class="merry-banner">MERRY CHRISTMAS <span>🎄</span></div>
+            </section>
+        </div>
+        <script src="/libs/qi/2/qi.js"></script>
+        <script src="../js/qr.js?v=1"></script>
+        <script src="../js/photo.js?v=3"></script>
+        <script src="../js/closing.js?v=10"></script>
+    </body>
 </html>
