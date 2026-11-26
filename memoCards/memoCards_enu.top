@@ -1,16 +1,21 @@
 topic: ~memoCards()
 language: enu
 
+# ===== UC-03 Memory Cards =====
+# memorycards.html raises pairFound, pairMissed, noTap, gameWon, gameFinished and memoEnd.
+# Every spoken line starts with \rspd=95\ \vct=112\. Tap rules confirm with "pepperAck" (pepper.js send()).
+
+u:(e:onStart) \rspd=95\ \vct=112\ Memory cards! \pau=300\ Let's find the 4 Christmas pairs. \pau=300\ Tap two cards to flip them!
+
+# ----- while playing -----
 u:(e:pairFound) \rspd=95\ \vct=112\ ^rand["Great, a pair!" "Well done!" "Bravo!"]
 u:(e:pairMissed) \rspd=95\ \vct=112\ ^rand["Almost!" "Good try!" "Keep going!"]
 u:(e:noTap) \rspd=95\ \vct=112\ Come on, \pau=150\ tap two cards!
 
-# during the celebration song: Pepper cheers while it dances (speech gestures off so the dance isn't interrupted)
-u:(e:gameWon) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ "^mode(disabled) Hooray! \pau=300\ You found all the pairs! \pau=300\ It took you $gameWon tries. \pau=250\ Bravo! \pau=250\ You are a memory champion!" $cheerDone=1
-
-# celebration over: back to the activities screen
+# ----- all pairs found: Pepper cheers while it dances (^mode(disabled): no speech gestures over the dance) -----
+u:(e:gameWon) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^mode(disabled) Hooray! \pau=300\ You found all the pairs! \pau=300\ It took you $gameWon tries. \pau=250\ Bravo! \pau=250\ You are a memory champion! $cheerDone=1
 u:(e:gameFinished) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $backToMenu=1 $onStopped=1
 
-# end the game early: "End game" button, or the patient says stop
+# ----- end early: "End game" button, or the patient says stop -----
 u:([stop "stop the game" "end the game" "i want to stop" "i'm done" "i am done" finish]) ^sCall(ALMemory.raiseEvent("memoScreen", "end"))
 u:(e:memoEnd) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^first["$memoEnd==0 No problem! \pau=200\ Let's stop here." "$memoEnd==1 Okay! \pau=200\ You found 1 pair. \pau=200\ Well done!" "Okay! \pau=200\ You found $memoEnd pairs. \pau=200\ Well done!"] \pau=500\ $backToMenu=1 $onStopped=1
