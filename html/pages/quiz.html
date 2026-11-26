@@ -1,164 +1,296 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta name="theme-color" content="#073b2c">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
-  <title>Christmas Quiz with Pepper</title>
-  <link rel="stylesheet" href="../css/quiz.css?v=2">
-</head>
-<body class="quiz-body">
-  <div class="snow snow-one" aria-hidden="true">❄</div>
-  <div class="snow snow-two" aria-hidden="true">✦</div>
-  <div class="snow snow-three" aria-hidden="true">❄</div>
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, height=device-height, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+        />
+        <meta name="theme-color" content="#073b2c" />
+        <title>Christmas Quiz with Pepper</title>
+        <link rel="stylesheet" href="../css/quiz.css?v=2" />
+    </head>
+    <body class="quiz-body">
+        <div class="snow snow-one" aria-hidden="true">❄</div>
+        <div class="snow snow-two" aria-hidden="true">✦</div>
+        <div class="snow snow-three" aria-hidden="true">❄</div>
 
-  <main class="quiz-app">
-    <div class="screen-frame" aria-hidden="true"></div>
-    <div class="festive-corner festive-corner-left" aria-hidden="true">✦</div>
-    <div class="festive-corner festive-corner-right" aria-hidden="true">✧</div>
-    <div class="garland garland-top" aria-hidden="true"><span>●</span><span>✦</span><span>●</span><span>✦</span><span>●</span><span>✦</span><span>●</span><span>✦</span><span>●</span></div>
+        <main class="quiz-app">
+            <div class="screen-frame" aria-hidden="true"></div>
+            <div class="festive-corner festive-corner-left" aria-hidden="true">✦</div>
+            <div class="festive-corner festive-corner-right" aria-hidden="true">✧</div>
+            <div class="garland garland-top" aria-hidden="true">
+                <span>●</span><span>✦</span><span>●</span><span>✦</span><span>●</span><span>✦</span><span>●</span><span>✦</span
+                ><span>●</span>
+            </div>
 
-    <!-- Welcome: Pepper's dialog moves the page to question 1 after the greeting. -->
-    <section id="screen-welcome" class="stage-screen active" data-stage="welcome" aria-labelledby="welcome-title">
-      <div class="quiz-card welcome-card">
-        <header class="quiz-header">
-          <div class="header-emblem" aria-hidden="true"><svg class="tree-art" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-  <path d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z" fill="#F3C84B" stroke="#B98519" stroke-width="2"/>
-  <path d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z" fill="#238452" stroke="#155A3B" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M50 38 L50 93" stroke="#8BCB84" stroke-width="3" opacity=".8"/>
-  <circle cx="40" cy="57" r="4.5" fill="#F5D35D"/><circle cx="61" cy="65" r="4.5" fill="#D94348"/>
-  <circle cx="43" cy="81" r="4.5" fill="#D94348"/><circle cx="61" cy="86" r="4.5" fill="#F5D35D"/>
-  <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A"/>
-</svg><span class="emblem-star">✦</span><svg class="gift-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-  <path d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-  <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-  <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-  <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-</svg></div>
-          <p class="eyebrow">A FESTIVE MOMENT WITH PEPPER</p>
-          <h1 id="welcome-title">Christmas Quiz!</h1>
-          <p class="subtitle">Five fun questions. Three choices. Lots of Christmas cheer!</p>
-        </header>
-        <div class="ribbon">LET'S PLAY TOGETHER</div>
-        <div class="welcome-art" aria-hidden="true">
-          <svg class="welcome-scene" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path d="M65 145 Q340 166 615 145" fill="none" stroke="#F2D47C" stroke-width="3" stroke-linecap="round" opacity=".75"/>
-            <g class="scene-tree" transform="translate(75 18)">
-              <path d="M72 4 L80 22 L99 24 L85 37 L90 56 L72 46 L54 56 L59 37 L45 24 L64 22 Z" fill="#F5D36C" stroke="#B98519" stroke-width="2"/>
-              <path d="M72 30 L31 80 L50 77 L20 112 L50 108 L34 139 L110 139 L94 108 L124 112 L94 77 L113 80 Z" fill="#238452" stroke="#F2D47C" stroke-width="3" stroke-linejoin="round"/>
-              <circle cx="56" cy="80" r="5" fill="#F5D35D"/><circle cx="88" cy="94" r="5" fill="#D94348"/><circle cx="57" cy="113" r="5" fill="#D94348"/><rect x="64" y="139" width="16" height="14" rx="2" fill="#8B563A"/>
-            </g>
-            <g transform="translate(250 16)">
-              <path d="M20 92 Q65 120 151 111 L178 131 Q113 151 49 132 Q25 125 20 92 Z" fill="#C9232B" stroke="#F2CF70" stroke-width="4"/>
-              <path d="M43 107 Q110 128 164 111" fill="none" stroke="#FFE9A8" stroke-width="5" stroke-linecap="round"/>
-              <circle cx="87" cy="64" r="39" fill="#F2BD91" stroke="#FFF0D0" stroke-width="4"/>
-              <path d="M48 60 Q49 15 91 18 Q124 22 128 61 Q108 45 88 48 Q65 47 48 60 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-              <path d="M48 57 Q88 47 127 60 Q128 73 112 76 L62 74 Q47 72 48 57 Z" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3"/>
-              <circle cx="72" cy="69" r="4" fill="#49362B"/><circle cx="102" cy="69" r="4" fill="#49362B"/><circle cx="87" cy="81" r="5" fill="#D98069"/>
-              <circle cx="130" cy="31" r="11" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3"/>
-              <path d="M62 90 Q87 105 112 90" fill="none" stroke="#FFFDF6" stroke-width="9" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(495 61)">
-              <path d="M48 0 C30 -20 13 -4 28 13 C35 21 44 16 49 11 C55 16 64 21 72 13 C87 -4 69 -20 51 0 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-              <rect x="20" y="17" width="60" height="69" rx="6" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-              <rect x="14" y="12" width="72" height="16" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-              <path d="M43 13 H57 V86 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-            </g>
-            <g fill="#F8D66E"><path d="M215 33 l5 12 12 5-12 5-5 12-5-12-12-5 12-5z"/><path d="M450 24 l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/><circle cx="220" cy="128" r="4"/><circle cx="468" cy="132" r="4"/></g>
-            <g fill="#FFFFFF" opacity=".9"><circle cx="178" cy="68" r="3"/><circle cx="460" cy="75" r="3"/><circle cx="32" cy="35" r="3"/><circle cx="628" cy="34" r="3"/></g>
-          </svg>
-        </div>
-        <h2>Are you ready?</h2>
-        <p class="lead">You can say your answer out loud or tap it on my screen.</p>
-        <div class="welcome-instructions">
-          <span>5 questions</span>
-          <span>3 choices each</span>
-          <span>1 festive score</span>
-        </div>
-        <p class="status-line" id="welcomeStatus" aria-live="polite">Pepper is getting the quiz ready…</p>
-        <button class="action-button primary-button preview-start hidden" id="previewStart" type="button">Start the quiz</button>
-      </div>
-    </section>
+            <!-- Welcome: Pepper's dialog moves the page to question 1 after the greeting. -->
+            <section id="screen-welcome" class="stage-screen active" data-stage="welcome" aria-labelledby="welcome-title">
+                <div class="quiz-card welcome-card">
+                    <header class="quiz-header">
+                        <div class="header-emblem" aria-hidden="true">
+                            <svg
+                                class="tree-art"
+                                viewBox="0 0 100 110"
+                                xmlns="http://www.w3.org/2000/svg"
+                                focusable="false"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z"
+                                    fill="#F3C84B"
+                                    stroke="#B98519"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z"
+                                    fill="#238452"
+                                    stroke="#155A3B"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
+                                <path d="M50 38 L50 93" stroke="#8BCB84" stroke-width="3" opacity=".8" />
+                                <circle cx="40" cy="57" r="4.5" fill="#F5D35D" />
+                                <circle cx="61" cy="65" r="4.5" fill="#D94348" />
+                                <circle cx="43" cy="81" r="4.5" fill="#D94348" />
+                                <circle cx="61" cy="86" r="4.5" fill="#F5D35D" />
+                                <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A" /></svg
+                            ><span class="emblem-star">✦</span
+                            ><svg
+                                class="gift-art"
+                                viewBox="0 0 100 100"
+                                xmlns="http://www.w3.org/2000/svg"
+                                focusable="false"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                />
+                                <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="eyebrow">A FESTIVE MOMENT WITH PEPPER</p>
+                        <h1 id="welcome-title">Christmas Quiz!</h1>
+                        <p class="subtitle">Five fun questions. Three choices. Lots of Christmas cheer!</p>
+                    </header>
+                    <div class="ribbon">LET'S PLAY TOGETHER</div>
+                    <div class="welcome-art" aria-hidden="true">
+                        <svg class="welcome-scene" viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <path
+                                d="M65 145 Q340 166 615 145"
+                                fill="none"
+                                stroke="#F2D47C"
+                                stroke-width="3"
+                                stroke-linecap="round"
+                                opacity=".75"
+                            />
+                            <g class="scene-tree" transform="translate(75 18)">
+                                <path
+                                    d="M72 4 L80 22 L99 24 L85 37 L90 56 L72 46 L54 56 L59 37 L45 24 L64 22 Z"
+                                    fill="#F5D36C"
+                                    stroke="#B98519"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M72 30 L31 80 L50 77 L20 112 L50 108 L34 139 L110 139 L94 108 L124 112 L94 77 L113 80 Z"
+                                    fill="#238452"
+                                    stroke="#F2D47C"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
+                                <circle cx="56" cy="80" r="5" fill="#F5D35D" />
+                                <circle cx="88" cy="94" r="5" fill="#D94348" />
+                                <circle cx="57" cy="113" r="5" fill="#D94348" />
+                                <rect x="64" y="139" width="16" height="14" rx="2" fill="#8B563A" />
+                            </g>
+                            <g transform="translate(250 16)">
+                                <path
+                                    d="M20 92 Q65 120 151 111 L178 131 Q113 151 49 132 Q25 125 20 92 Z"
+                                    fill="#C9232B"
+                                    stroke="#F2CF70"
+                                    stroke-width="4"
+                                />
+                                <path d="M43 107 Q110 128 164 111" fill="none" stroke="#FFE9A8" stroke-width="5" stroke-linecap="round" />
+                                <circle cx="87" cy="64" r="39" fill="#F2BD91" stroke="#FFF0D0" stroke-width="4" />
+                                <path
+                                    d="M48 60 Q49 15 91 18 Q124 22 128 61 Q108 45 88 48 Q65 47 48 60 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                />
+                                <path
+                                    d="M48 57 Q88 47 127 60 Q128 73 112 76 L62 74 Q47 72 48 57 Z"
+                                    fill="#FFFDF6"
+                                    stroke="#E5E1D7"
+                                    stroke-width="3"
+                                />
+                                <circle cx="72" cy="69" r="4" fill="#49362B" />
+                                <circle cx="102" cy="69" r="4" fill="#49362B" />
+                                <circle cx="87" cy="81" r="5" fill="#D98069" />
+                                <circle cx="130" cy="31" r="11" fill="#FFFDF6" stroke="#E5E1D7" stroke-width="3" />
+                                <path d="M62 90 Q87 105 112 90" fill="none" stroke="#FFFDF6" stroke-width="9" stroke-linecap="round" />
+                            </g>
+                            <g transform="translate(495 61)">
+                                <path
+                                    d="M48 0 C30 -20 13 -4 28 13 C35 21 44 16 49 11 C55 16 64 21 72 13 C87 -4 69 -20 51 0 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                />
+                                <rect x="20" y="17" width="60" height="69" rx="6" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                <rect x="14" y="12" width="72" height="16" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                <path d="M43 13 H57 V86 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                            </g>
+                            <g fill="#F8D66E">
+                                <path d="M215 33 l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" />
+                                <path d="M450 24 l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" />
+                                <circle cx="220" cy="128" r="4" />
+                                <circle cx="468" cy="132" r="4" />
+                            </g>
+                            <g fill="#FFFFFF" opacity=".9">
+                                <circle cx="178" cy="68" r="3" />
+                                <circle cx="460" cy="75" r="3" />
+                                <circle cx="32" cy="35" r="3" />
+                                <circle cx="628" cy="34" r="3" />
+                            </g>
+                        </svg>
+                    </div>
+                    <h2>Are you ready?</h2>
+                    <p class="lead">You can say your answer out loud or tap it on my screen.</p>
+                    <div class="welcome-instructions">
+                        <span>5 questions</span>
+                        <span>3 choices each</span>
+                        <span>1 festive score</span>
+                    </div>
+                    <p class="status-line">Listen to Pepper, then say or tap your answer.</p>
+                </div>
+            </section>
 
-    <!-- One reusable question screen is populated from quiz.js for q1–q5. -->
-    <section id="screen-quiz" class="stage-screen" data-stage="question" aria-labelledby="questionTitle">
-      <div class="quiz-card question-card">
-        <div class="progress-row">
-          <span id="questionCounter">QUESTION 1 OF 5</span>
-          <span id="scoreCounter">SCORE: 0</span>
-        </div>
-        <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-        <div class="question-content">
-          <div class="question-number" id="questionNumber" aria-hidden="true">1</div>
-          <p class="step-kicker">YOUR CHRISTMAS QUESTION</p>
-          <h2 id="questionTitle">What colour is Santa's suit?</h2>
-          <p class="question-hint" id="questionHint">Is it red, blue, or green?</p>
-          <div class="answer-grid" id="answerGrid" role="group" aria-label="Choose one of three answers">
-            <!-- Answer buttons are created by quiz.js. -->
-          </div>
-          <p class="status-line question-status" id="questionStatus" role="status" aria-live="polite">I'm listening!</p>
-        </div>
-      </div>
-    </section>
+            <!-- One reusable question screen is populated from quiz.js for q1–q5. -->
+            <section id="screen-quiz" class="stage-screen" data-stage="question" aria-labelledby="questionTitle">
+                <div class="quiz-card question-card">
+                    <div class="progress-row">
+                        <span id="questionCounter">QUESTION 1 OF 5</span>
+                        <span id="scoreCounter">SCORE: 0</span>
+                    </div>
+                    <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+                    <div class="question-content">
+                        <div class="question-number" id="questionNumber" aria-hidden="true">1</div>
+                        <p class="step-kicker">YOUR CHRISTMAS QUESTION</p>
+                        <h2 id="questionTitle">What colour is Santa's suit?</h2>
+                        <p class="question-hint" id="questionHint">Is it red, blue, or green?</p>
+                        <div class="answer-grid" id="answerGrid" role="group" aria-label="Choose one of three answers">
+                            <!-- Answer buttons are created by quiz.js. -->
+                        </div>
+                        <p class="status-line question-status" id="questionStatus" role="status" aria-live="polite">I'm listening!</p>
+                    </div>
+                </div>
+            </section>
 
-    <!-- The result screen remains positive for both correct and incorrect answers. -->
-    <section id="screen-feedback" class="stage-screen" data-stage="feedback" aria-labelledby="feedbackTitle" aria-live="polite">
-      <div class="quiz-card feedback-card" id="feedbackCard">
-        <div class="feedback-symbol" id="feedbackSymbol" aria-hidden="true">★</div>
-        <p class="eyebrow">CHRISTMAS QUIZ</p>
-        <p class="step-kicker" id="feedbackKicker">QUESTION 1</p>
-        <h1 id="feedbackTitle">Brilliant!</h1>
-        <p class="feedback-answer-label">The answer is</p>
-        <p class="feedback-answer" id="feedbackAnswer">Red</p>
-        <div class="feedback-illustration" id="feedbackIllustration" aria-live="polite"></div>
-        <p class="lead" id="feedbackMessage">You're doing wonderfully!</p>
-        <div class="feedback-sparkles" aria-hidden="true">✦　❄　✦</div>
-      </div>
-    </section>
+            <!-- The result screen remains positive for both correct and incorrect answers. -->
+            <section id="screen-feedback" class="stage-screen" data-stage="feedback" aria-labelledby="feedbackTitle" aria-live="polite">
+                <div class="quiz-card feedback-card" id="feedbackCard">
+                    <div class="feedback-symbol" id="feedbackSymbol" aria-hidden="true">★</div>
+                    <p class="eyebrow">CHRISTMAS QUIZ</p>
+                    <p class="step-kicker" id="feedbackKicker">QUESTION 1</p>
+                    <h1 id="feedbackTitle">Brilliant!</h1>
+                    <p class="feedback-answer-label">The answer is</p>
+                    <p class="feedback-answer" id="feedbackAnswer">Red</p>
+                    <div class="feedback-illustration" id="feedbackIllustration" aria-live="polite"></div>
+                    <p class="lead" id="feedbackMessage">You're doing wonderfully!</p>
+                    <div class="feedback-sparkles" aria-hidden="true">✦　❄　✦</div>
+                </div>
+            </section>
 
-    <section id="screen-results" class="stage-screen" data-stage="results" aria-labelledby="resultsTitle">
-      <div class="quiz-card results-card">
-        <div id="resultConfetti" class="result-confetti" aria-hidden="true"></div>
-        <header class="quiz-header">
-          <div class="header-emblem" aria-hidden="true"><svg class="tree-art" viewBox="0 0 100 110" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-  <path d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z" fill="#F3C84B" stroke="#B98519" stroke-width="2"/>
-  <path d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z" fill="#238452" stroke="#155A3B" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M50 38 L50 93" stroke="#8BCB84" stroke-width="3" opacity=".8"/>
-  <circle cx="40" cy="57" r="4.5" fill="#F5D35D"/><circle cx="61" cy="65" r="4.5" fill="#D94348"/>
-  <circle cx="43" cy="81" r="4.5" fill="#D94348"/><circle cx="61" cy="86" r="4.5" fill="#F5D35D"/>
-  <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A"/>
-</svg><span class="emblem-star">✦</span><svg class="gift-art" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" focusable="false" aria-hidden="true">
-  <path d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z" fill="#C9232B" stroke="#941923" stroke-width="3"/>
-  <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3"/>
-  <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3"/>
-  <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2"/>
-</svg></div>
-          <p class="eyebrow">YOU DID IT!</p>
-          <h1 id="resultsTitle">Quiz complete!</h1>
-          <p class="subtitle">Thank you for playing with Pepper.</p>
-        </header>
-        <div class="result-trophy" aria-hidden="true">
-          <svg class="trophy-art" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" focusable="false">
-            <path d="M43 22 H107 V53 Q107 91 75 101 Q43 91 43 53 Z" fill="#F5C94F" stroke="#B98519" stroke-width="5"/>
-            <path d="M43 35 H22 V49 Q22 78 55 82 M107 35 H128 V49 Q128 78 95 82" fill="none" stroke="#F5C94F" stroke-width="10" stroke-linecap="round"/>
-            <path d="M75 101 V119 M52 127 H98" fill="none" stroke="#E7C76E" stroke-width="10" stroke-linecap="round"/>
-            <path d="M75 37 L81 51 L96 52 L85 62 L88 77 L75 69 L62 77 L65 62 L54 52 L69 51 Z" fill="#FFF8E8" stroke="#B98519" stroke-width="2"/>
-          </svg>
-        </div>
-        <p class="result-label">YOUR CHRISTMAS SCORE</p>
-        <p class="score-display"><span id="finalScore">0</span><span class="score-total"> / 5</span></p>
-        <div class="result-stars" id="resultStars" aria-label="Five stars">☆ ☆ ☆ ☆ ☆</div>
-        <h2 id="resultMessage">Wonderful effort!</h2>
-        <p class="lead">Every answer made this quiz more fun. Merry Christmas!</p>
-        <p class="closing-footer"><span>♥</span> Pepper is happy you played!</p>
-      </div>
-    </section>
-  </main>
-  <audio id="applauseAudio" preload="auto" src="https://slapalert.com/assets/sounds/applause.b814f277.mp3"></audio>
-  <script src="/libs/qimessaging/2/qimessaging.js"></script>
-  <script src="../js/quiz.js?v=2"></script>
-</body>
+            <section id="screen-results" class="stage-screen" data-stage="results" aria-labelledby="resultsTitle">
+                <div class="quiz-card results-card">
+                    <div id="resultConfetti" class="result-confetti" aria-hidden="true"></div>
+                    <header class="quiz-header">
+                        <div class="header-emblem" aria-hidden="true">
+                            <svg
+                                class="tree-art"
+                                viewBox="0 0 100 110"
+                                xmlns="http://www.w3.org/2000/svg"
+                                focusable="false"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M50 3 L56 17 L71 18 L60 28 L64 42 L50 34 L36 42 L40 28 L29 18 L44 17 Z"
+                                    fill="#F3C84B"
+                                    stroke="#B98519"
+                                    stroke-width="2"
+                                />
+                                <path
+                                    d="M50 21 L23 56 L37 54 L15 78 L38 75 L25 96 L75 96 L62 75 L85 78 L63 54 L77 56 Z"
+                                    fill="#238452"
+                                    stroke="#155A3B"
+                                    stroke-width="3"
+                                    stroke-linejoin="round"
+                                />
+                                <path d="M50 38 L50 93" stroke="#8BCB84" stroke-width="3" opacity=".8" />
+                                <circle cx="40" cy="57" r="4.5" fill="#F5D35D" />
+                                <circle cx="61" cy="65" r="4.5" fill="#D94348" />
+                                <circle cx="43" cy="81" r="4.5" fill="#D94348" />
+                                <circle cx="61" cy="86" r="4.5" fill="#F5D35D" />
+                                <rect x="43" y="96" width="14" height="11" rx="2" fill="#8B563A" /></svg
+                            ><span class="emblem-star">✦</span
+                            ><svg
+                                class="gift-art"
+                                viewBox="0 0 100 100"
+                                xmlns="http://www.w3.org/2000/svg"
+                                focusable="false"
+                                aria-hidden="true"
+                            >
+                                <path
+                                    d="M49 32 C29 7 10 22 24 39 C33 48 44 40 50 34 C57 40 68 48 77 39 C91 22 71 7 51 32 Z"
+                                    fill="#C9232B"
+                                    stroke="#941923"
+                                    stroke-width="3"
+                                />
+                                <rect x="20" y="43" width="60" height="45" rx="5" fill="#D62C36" stroke="#971923" stroke-width="3" />
+                                <rect x="14" y="36" width="72" height="15" rx="4" fill="#F1C545" stroke="#B47C12" stroke-width="3" />
+                                <path d="M43 37 H57 V88 H43 Z" fill="#FFE58B" stroke="#C58D1C" stroke-width="2" />
+                            </svg>
+                        </div>
+                        <p class="eyebrow">YOU DID IT!</p>
+                        <h1 id="resultsTitle">Quiz complete!</h1>
+                        <p class="subtitle">Thank you for playing with Pepper.</p>
+                    </header>
+                    <div class="result-trophy" aria-hidden="true">
+                        <svg class="trophy-art" viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                            <path d="M43 22 H107 V53 Q107 91 75 101 Q43 91 43 53 Z" fill="#F5C94F" stroke="#B98519" stroke-width="5" />
+                            <path
+                                d="M43 35 H22 V49 Q22 78 55 82 M107 35 H128 V49 Q128 78 95 82"
+                                fill="none"
+                                stroke="#F5C94F"
+                                stroke-width="10"
+                                stroke-linecap="round"
+                            />
+                            <path d="M75 101 V119 M52 127 H98" fill="none" stroke="#E7C76E" stroke-width="10" stroke-linecap="round" />
+                            <path
+                                d="M75 37 L81 51 L96 52 L85 62 L88 77 L75 69 L62 77 L65 62 L54 52 L69 51 Z"
+                                fill="#FFF8E8"
+                                stroke="#B98519"
+                                stroke-width="2"
+                            />
+                        </svg>
+                    </div>
+                    <p class="result-label">YOUR CHRISTMAS SCORE</p>
+                    <p class="score-display"><span id="finalScore">0</span><span class="score-total"> / 5</span></p>
+                    <div class="result-stars" id="resultStars" aria-label="Five stars">☆ ☆ ☆ ☆ ☆</div>
+                    <h2 id="resultMessage">Wonderful job!</h2>
+                    <p class="lead">Every answer made this quiz more fun. Merry Christmas!</p>
+                    <p class="closing-footer"><span>♥</span> Pepper is happy you played!</p>
+                </div>
+            </section>
+        </main>
+        <script src="/libs/qi/2/qi.js"></script>
+        <script src="../js/pepper.js?v=9"></script>
+        <script src="../js/quiz.js?v=3"></script>
+    </body>
 </html>
