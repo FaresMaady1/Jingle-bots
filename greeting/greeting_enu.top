@@ -1,28 +1,38 @@
 topic: ~greeting()
 language: enu
 
+# ===== UC-01 Start Interaction =====
+# Every spoken line starts with \rspd=95\ \vct=112\ (Pepper's lively voice, same in every dialog);
+# excited words ("Ho ho ho!", "Yay!") are said higher and a bit slower with \rspd=88\ \vct=135\.
+# Tablet taps arrive as events (sayHi, yesAnswer, chooseMemo...). Every tap rule first confirms
+# with ^sCall(ALMemory.raiseEvent("pepperAck", 1)), so the page knows Pepper got it (pepper.js send()).
+# "pepperScreen" changes the screen of start.html.
+
 concept:(greetHello) [hi hello hey "hi pepper" "hello pepper" "hey pepper" "good morning" "good afternoon" "good evening" "merry christmas"]
 concept:(greetYes) [yes yeah sure okay "of course" "why not" "let's go"]
-concept:(greetDone) ["i'm done" "i am done" finish "no more" "that's all" "that is all" "no more games"]
 concept:(greetNo) [no nope "not now" "no thanks" "maybe later"]
+concept:(greetDone) ["i'm done" "i am done" finish "no more" "that's all" "that is all" "no more games"]
 
-u:([~greetHello e:sayHi]) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "ask")) ^start(animations/Stand/Gestures/Hey_1) ^rand["Hi there!" "Hello!" "Ho ho ho, hello!"] \pau=300\ I'm Pepper. \pau=200\ Merry Christmas! \pau=400\ Do you want to have some fun with me?
-    u1:(~greetYes) ^goto(yesFun)
-    u1:(~greetNo) ^goto(noFun)
+# ----- hello -> "do you want to have fun?" -----
+u:([~greetHello e:sayHi]) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("pepperScreen", "ask")) \rspd=88\ \vct=135\ ^start(animations/Stand/Gestures/Hey_1) ^rand["Ho ho ho! Hello there!" "Hello, hello! Merry Christmas!" "Ho ho ho! Merry Christmas!"] \rspd=95\ \vct=115\ \pau=300\ I'm Pepper! \pau=300\ Do you want to have some fun with me?
+    u1:(~greetYes) ^goto(YES_FUN)
+    u1:(~greetNo) ^goto(NO_FUN)
 
-u:(e:yesAnswer) %yesFun ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "activities")) Yay! \pau=300\ Pick a game on my tablet!
-u:(e:noAnswer) %noFun ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "bye")) That's okay! \pau=250\ No problem! \pau=900\ $closeInteraction=1 $onStopped=1
+u:(e:yesAnswer) %YES_FUN ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("pepperScreen", "activities")) \rspd=88\ \vct=135\ Yay! \rspd=95\ \vct=112\ \pau=300\ Pick a game on my tablet!
+u:(e:noAnswer) %NO_FUN ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("pepperScreen", "bye")) \rspd=95\ \vct=112\ That's okay! \pau=250\ No problem! \pau=900\ $closeInteraction=1 $onStopped=1
 
-# back from a game: the activities screen is already shown (Show Web View (3))
+# ----- back from a game (the "Web: Activities" box already shows the menu) -----
 u:(e:onStart) \rspd=95\ \vct=112\ ^first["$backToMenu==1 That was fun! \pau=300\ Pick another game, \pau=150\ or tap I'm done!"] $backToMenu=0
 
-# "I'm done" button or voice: go to the closing
-u:([e:chooseFinish ~greetDone]) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ ^sCall(ALMemory.raiseEvent("pepperScreen", "done")) Okay! \pau=200\ Thank you for playing with me! \pau=500\ $closeInteraction=1 $onStopped=1
+# ----- games: each game box says its own introduction -----
+u:(e:chooseMemo) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startMemo=1 $onStopped=1
+u:(e:chooseQuiz) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.insertData("quizStage", "welcome")) $startQuiz=1 $onStopped=1
+u:(e:chooseStory) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startStory=1 $onStopped=1
+u:(e:chooseDance) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Dance and sing is coming soon! \pau=300\ Pick another game!
 
+# ----- "I'm done": go to the closing -----
+u:([e:chooseFinish ~greetDone]) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.raiseEvent("pepperScreen", "done")) \rspd=95\ \vct=112\ Okay! \pau=200\ Thank you for playing with me! \pau=500\ $closeInteraction=1 $onStopped=1
+
+# ----- small talk -----
 u:(how are you) \rspd=95\ \vct=112\ I'm full of Christmas spirit! \pau=200\ And you?
 u:([what "what's"] your name) \rspd=95\ \vct=112\ I'm Pepper! \pau=200\ Santa's little helper!
-
-u:(e:chooseQuiz) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) ^sCall(ALMemory.insertData("quizStage", "welcome")) \rspd=95\ \vct=112\ The Christmas quiz! \pau=300\ Great choice! $startQuiz=1 $onStopped=1
-u:(e:chooseMemo) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Memory cards! \pau=300\ Let's find the 4 Christmas pairs. \pau=300\ Tap two cards to flip them! $startMemo=1 $onStopped=1
-u:(e:chooseDance) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $startDance=1 $onStopped=1
-u:(e:chooseStory) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ A Christmas story! \pau=300\ Let's get cozy! $startStory=1 $onStopped=1

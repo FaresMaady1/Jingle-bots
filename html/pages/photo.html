@@ -1,50 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b4936">
-  <meta name="format-detection" content="telephone=no">
-  <title>Your Christmas Photo with Pepper</title>
-  <link rel="stylesheet" href="../css/photo.css?v=1">
-</head>
-<!-- Phone page, opened by scanning the QR code on Pepper's tablet: photo.html?p=photo_xxx.jpg -->
-<body class="phone-page">
-  <main class="ph">
-    <header class="ph-head">
-      <div class="ph-emblem" aria-hidden="true">&#x1F384; <span>&#x2726;</span> &#x1F384;</div>
-      <h1>Your Christmas Photo</h1>
-      <p class="ph-sub">A festive memory with Pepper</p>
-    </header>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="theme-color" content="#0b4936" />
+        <meta name="format-detection" content="telephone=no" />
+        <title>Your Christmas Photo with Pepper</title>
+        <link rel="stylesheet" href="../css/photo.css?v=1" />
+    </head>
+    <!-- Phone page, opened by scanning the QR code on Pepper's tablet: photo.html?p=photo_xxx.jpg -->
+    <body class="phone-page">
+        <main class="ph">
+            <header class="ph-head">
+                <div class="ph-emblem" aria-hidden="true">&#x1F384; <span>&#x2726;</span> &#x1F384;</div>
+                <h1>Your Christmas Photo</h1>
+                <p class="ph-sub">A festive memory with Pepper</p>
+            </header>
 
-    <div class="ph-frame is-loading" id="photoBox">
-      <div class="ph-loading" id="phoneLoading">
-        <div class="ph-spinner" aria-hidden="true"></div>
-        <span>Getting your photo from Pepper&hellip;</span>
-      </div>
-      <img id="framedPhoto" alt="Your Christmas photo with Pepper" hidden>
-    </div>
+            <div class="ph-frame is-loading" id="photoBox">
+                <div class="ph-loading" id="phoneLoading">
+                    <div class="ph-spinner" aria-hidden="true"></div>
+                    <span>Getting your photo from Pepper&hellip;</span>
+                </div>
+                <img id="framedPhoto" alt="Your Christmas photo with Pepper" hidden />
+            </div>
 
-    <p id="phoneStatus" class="ph-status" role="status" aria-live="polite"></p>
+            <p id="phoneStatus" class="ph-status" role="status" aria-live="polite"></p>
 
-    <div class="ph-actions" id="phoneActions" hidden>
-      <a id="phoneSave" class="ph-btn ph-primary" href="#" download="pepper-christmas-photo.jpg">
-        <span aria-hidden="true">&#x2B07;&#xFE0E;</span> Save photo
-      </a>
-      <button id="phoneShare" class="ph-btn ph-secondary" type="button" hidden>Share</button>
-    </div>
+            <div class="ph-actions" id="phoneActions" hidden>
+                <a id="phoneSave" class="ph-btn ph-primary" href="#" download="pepper-christmas-photo.jpg">
+                    <span aria-hidden="true">&#x2B07;&#xFE0E;</span> Save photo
+                </a>
+                <button id="phoneShare" class="ph-btn ph-secondary" type="button" hidden>Share</button>
+            </div>
 
-    <div class="ph-help" id="phoneHelp" hidden>
-      <p class="ph-help-title">How to keep it</p>
-      <p id="helpIos" hidden><b>iPhone:</b> press and hold the photo, then tap <b>Save to Photos</b>.</p>
-      <p id="helpAndroid" hidden>If nothing happens: press and hold the photo, then tap <b>Download image</b>.</p>
-    </div>
+            <div class="ph-help" id="phoneHelp" hidden>
+                <p class="ph-help-title">How to keep it</p>
+                <p id="helpIos" hidden><b>iPhone:</b> press and hold the photo, then tap <b>Save to Photos</b>.</p>
+                <p id="helpAndroid" hidden>If nothing happens: press and hold the photo, then tap <b>Download image</b>.</p>
+            </div>
 
-    <button id="phoneRetry" class="ph-btn ph-secondary" type="button" hidden>Try again</button>
+            <button id="phoneRetry" class="ph-btn ph-secondary" type="button" hidden>Try again</button>
 
-    <footer class="ph-foot">Merry Christmas from Pepper &#x1F385;</footer>
-  </main>
+            <footer class="ph-foot">Merry Christmas from Pepper &#x1F385;</footer>
+        </main>
 
-  <script src="../js/photo.js?v=3"></script>
-</body>
+        <script src="../js/photo.js?v=3"></script>
+    </body>
 </html>

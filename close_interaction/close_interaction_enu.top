@@ -5,7 +5,7 @@ concept:(closeYes) [yes yeah sure ok okay "of course" "let's do it" "why not"]
 concept:(closeNo) [no nope "no thanks" "no thank you" "not now"]
 concept:(poseHooray) [hooray "arms up" celebrate "hooray pose"]
 concept:(poseHello) [hello wave "say hello" "hand up" "hello pose"]
-concept:(poseSalute) [peace "peace sign" "two fingers" victory salute "peace pose"]
+concept:(poseFist) ["fist bump" fist bump punch]
 concept:(poseNotYet) ["not yet" wait "hold on" "a bit longer" longer]
 concept:(poseAgain) ["another photo" "another one" "another pose" "take another" retake again "one more photo" "new pose" "different pose"]
 
@@ -69,15 +69,15 @@ proposal: %ASK_POSE \rspd=95\ \vct=112\ Do you want a picture with me, \pau=150\
 u:(e:onPoseOfferYes) %POSE_YES ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Yay! \pau=200\ $closingStage=poseChoose ^gotoReactivate(CHOOSE_POSE)
 u:(e:onPoseOfferNo) %POSE_NO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Okay! \pau=500\ $closingStage=feedback ^gotoReactivate(FEEDBACK)
 
-proposal: %CHOOSE_POSE \rspd=95\ \vct=112\ Pick my pose! \pau=200\ Hooray, \pau=100\ hello, \pau=100\ or peace?
+proposal: %CHOOSE_POSE \rspd=95\ \vct=112\ Pick my pose! \pau=200\ Hooray, \pau=100\ hello, \pau=100\ or fist bump?
     u1:(~poseHooray) ^goto(POSE_HOORAY)
     u1:(~poseHello) ^goto(POSE_HELLO)
-    u1:(~poseSalute) ^goto(POSE_SALUTE)
+    u1:(~poseFist) ^goto(POSE_FIST)
     u1:(e:Dialog/NotUnderstood) \rspd=95\ \vct=112\ Which pose? \pau=150\ You can tap it! ^stayInScope
 
 u:(e:onPoseHooray) %POSE_HOORAY ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Hooray! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "hooray"))
 u:(e:onPoseHello) %POSE_HELLO ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Hello pose! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "hello"))
-u:(e:onPoseSalute) %POSE_SALUTE ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Peace! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "salute"))
+u:(e:onPoseFist) %POSE_FIST ^sCall(ALMemory.raiseEvent("pepperAck", 1)) \rspd=95\ \vct=112\ Fist bump! \pau=200\ Get your phone ready! ^sCall(ALMemory.raiseEvent("posePick", "fist"))
 
 # 15 s are over (the tablet counts). ^mode(disabled): Pepper talks without moving, so the pose stays.
 u:(e:onPoseTimeUp) ^sCall(ALMemory.raiseEvent("pepperAck", 1)) $closingStage=poseDone ^gotoReactivate(ASK_POSE_DONE)
