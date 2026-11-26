@@ -33,6 +33,7 @@
         <File name="photo" src="html/pages/photo.html" />
         <File name="start" src="html/pics/story/start.jpg" />
         <File name="village" src="html/pics/story/village.jpg" />
+        <File name="prepare" src="html/pics/story/prepare.jpg" />
         <File name="walk" src="html/pics/story/walk.jpg" />
         <File name="dog" src="html/pics/story/dog.jpg" />
         <File name="rescue" src="html/pics/story/rescue.jpg" />
