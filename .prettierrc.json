@@ -1,0 +1,8 @@
+{
+    "printWidth": 120,
+    "tabWidth": 4,
+    "trailingComma": "none",
+    "endOfLine": "crlf",
+    "htmlWhitespaceSensitivity": "css",
+    "overrides": [{ "files": "*.html", "options": { "printWidth": 140 } }]
+}
