@@ -18,11 +18,4 @@ Open `memo cards.pml` in Choregraphe, connect to Pepper and play the behavior.
 
 Each activity is a QiChat dialog (`*_enu.top`) with its own tablet page in `html/`. The dialogs and pages talk to each other through ALMemory events.
 
-## Work repartition
 
-| Member | Work                                         |
-| ------ | -------------------------------------------- |
-| NAME   | NAME'S PART                                  |
-| NAME   | Christmas quiz (UC-02)                       |
-| NAME   | Christmas story (UC-05): dialog and pictures |
-| NAME   | NAME'S PART                                  |
