@@ -39,12 +39,14 @@
         <File name="rescue" src="html/pics/story/rescue.jpg" />
         <File name="name" src="html/pics/story/name.jpg" />
         <File name="question" src="html/pics/story/question.jpg" />
-        <File name="home" src="html/pics/story/home.jpg" />
         <File name="end" src="html/pics/story/end.jpg" />
         <File name="hooray" src="html/sounds/hooray.ogg" />
         <File name="xmas_soft" src="html/sounds/xmas_soft.ogg" />
         <File name=".prettierrc" src=".prettierrc.json" />
         <File name="README" src="README.md" />
+        <File name="activityMoment" src="html/pics/story/activityMoment.jpg" />
+        <File name="home" src="html/pics/story/home.jpg" />
+        <File name="nameMoment" src="html/pics/story/nameMoment.jpg" />
     </Resources>
     <Topics>
         <Topic name="greeting_enu" src="greeting/greeting_enu.top" topicName="greeting" language="en_US" />

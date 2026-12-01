@@ -29,8 +29,8 @@ var SCENES = {
         image: "dog.jpg",
         status: "What should Leo do?",
         choices: [
-            { text: "🐶 Help him", event: "onStoryHelp", color: "green", left: 49, top: 70, width: 21 },
-            { text: "🚶 Walk away", event: "onStoryLeave", color: "red", left: 72, top: 70, width: 25 }
+            { text: "🐶 Help him", event: "onStoryHelp", color: "green", left: 60, top: 70, width: 18 },
+            { text: "🚶 Walk away", event: "onStoryLeave", color: "red", left: 79, top: 70, width: 20 }
         ]
     },
     rescue: { image: "rescue.jpg" },
@@ -60,6 +60,8 @@ var SCENES = {
             { text: "Merry", event: "onStoryNameMerry", color: "red", left: 34.3, top: 65, width: 27.8, height: 19.5 }
         ]
     },
+    nameMoment: { image: "nameMoment.jpg" },
+    activityMoment: { image: "activityMoment.jpg" },
     activity: {
         image: "home.jpg",
         status: "Choose a Christmas activity!",
@@ -69,27 +71,27 @@ var SCENES = {
                 event: "onStoryDecorate",
                 color: "green",
                 left: 4,
-                top: 68,
+                top: 75,
                 width: 29,
-                height: 18
+                height: 9
             },
             {
                 text: "❄ Play in the snow",
                 event: "onStoryPlaySnow",
                 color: "blue",
                 left: 35,
-                top: 68,
+                top: 75,
                 width: 29,
-                height: 18
+                height: 9
             },
             {
                 text: "🎁 Open presents",
                 event: "onStoryPresents",
                 color: "red",
                 left: 66,
-                top: 68,
+                top: 75,
                 width: 29,
-                height: 18
+                height: 9
             }
         ]
     },
@@ -142,7 +144,7 @@ function showScene(name) {
     current = name; // the same scene again (e.g. "ready" after "not yet") gets fresh buttons
     choicesBox.innerHTML = "";
     statusBox.innerHTML = scene.status || "Follow Pepper's story";
-    var src = "../pics/story/" + scene.image + "?v=2"; // ?v=: new pictures, not the tablet's cached ones
+    var src = "../pics/story/" + scene.image + "?v=3"; // ?v=: new pictures, not the tablet's cached ones
     function addChoices() {
         if (current !== name || !scene.choices) return;
         for (var i = 0; i < scene.choices.length; i++) makeChoice(scene.choices[i]);
